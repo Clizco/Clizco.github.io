@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¿Quién cambió esto? Envers vs. un registro de actividad para Spring Boot · Clizco</title>
+  <meta name="description" content="Hibernate Envers es la respuesta por defecto para auditar en Spring Boot. Cuándo es la opción correcta, cuándo no, y la pequeña librería que construí para el otro caso." />
+  <meta property="og:title" content="¿Quién cambió esto? Envers vs. un registro de actividad para Spring Boot · Clizco" />
+  <meta property="og:description" content="Hibernate Envers es la respuesta por defecto para auditar en Spring Boot. Cuándo es la opción correcta, cuándo no, y la pequeña librería que construí para el otro caso." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://clizco.github.io/blog/spring-audit-trail-vs-envers/" />
+  <meta property="og:image" content="https://clizco.github.io/img/vista-previa.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../img/icono.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <style>
+    :root {
+      --bg: #0a0a0c; --bg-2: #101013; --card: #16161a; --card-2: #1e1e24; --line: #2e2e36;
+      --text: #f3f2ee; --muted: #a3a2a8; --red: #e02a22; --red-hi: #ff4a3d; --shield: #39d0ff;
+      --legendary: #ffb81c; --green: #7ee05a; --k: 14px;
+      --display: "Barlow Condensed", Impact, sans-serif; --hud: "Chakra Petch", system-ui, sans-serif;
+      --sans: "Barlow", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--sans); font-size: 17px; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: repeating-linear-gradient(115deg, rgba(255,255,255,.012) 0 2px, transparent 2px 14px); }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(760px, calc(100% - 32px)); margin-inline: auto; }
+    :focus-visible { outline: 2px solid var(--shield); outline-offset: 2px; }
+
+    .nav { position: sticky; top: 0; z-index: 60; background: rgba(10,10,12,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav .wrap { width: min(1200px, calc(100% - 32px)); display: flex; align-items: center; gap: 18px; height: 66px; }
+    .brand { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.45rem; text-transform: uppercase; }
+    .nav-links { margin-left: auto; display: flex; gap: 4px; font-family: var(--hud); font-weight: 600; font-size: .86rem; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+    .nav-links a { padding: 8px 14px; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+    .nav-links a:hover, .nav-links a[aria-current] { color: var(--text); background: var(--card-2); }
+
+    .kicker { font-family: var(--hud); font-size: .78rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--red-hi); }
+    .page-title { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; line-height: .95; font-size: clamp(2.3rem, 6.5vw, 3.8rem); margin: 10px 0 16px; overflow-wrap: anywhere; }
+    .meta { color: var(--muted); font-family: var(--hud); font-size: .86rem; letter-spacing: .4px; }
+    header.post-head { padding: 56px 0 30px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+
+    .article h2 { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 2rem; line-height: 1; margin: 46px 0 14px; color: var(--text); }
+    .article h3 { font-family: var(--hud); font-weight: 700; font-size: 1.15rem; margin: 30px 0 10px; color: var(--shield); }
+    .article p, .article ul, .article blockquote, .article pre, .article table { margin-bottom: 18px; }
+    .article ul { padding-left: 22px; }
+    .article li { margin-bottom: 8px; }
+    .article li::marker { color: var(--red-hi); }
+    .article a { color: var(--shield); border-bottom: 1px solid rgba(57,208,255,.35); }
+    .article a:hover { border-bottom-color: var(--shield); }
+    .article strong { color: #fff; }
+    .article em { color: #d9d8dc; }
+    .article blockquote { border-left: 3px solid var(--red); background: var(--card); padding: 14px 18px; color: #d9d8dc; }
+    .article blockquote p { margin: 0; }
+    .article code { font-family: var(--mono); font-size: .86em; background: var(--card-2); padding: 2px 6px; }
+    .article pre { background: var(--card) !important; border: 1px solid var(--line); padding: 16px 18px; overflow-x: auto; font-size: .84rem; line-height: 1.55; }
+    .article pre code { background: none; padding: 0; font-size: inherit; }
+    .article pre code.hljs { background: none; padding: 0; }
+    .table-scroll { overflow-x: auto; margin-bottom: 18px; border: 1px solid var(--line); }
+    .article table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .92rem; margin: 0; }
+    .article th, .article td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .article th { font-family: var(--hud); font-size: .8rem; letter-spacing: .5px; text-transform: uppercase; background: var(--card-2); }
+    .article tr:last-child td { border-bottom: 0; }
+
+    .post-card { display: block; background: var(--card); border: 1px solid var(--line); padding: 24px; margin-bottom: 16px; clip-path: polygon(var(--k) 0, 100% 0, 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, 0 100%, 0 var(--k)); transition: border-color .15s, transform .15s; }
+    .post-card:hover { border-color: var(--red-hi); transform: translateY(-2px); }
+    .post-card h2 { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 1.7rem; line-height: 1.02; margin: 8px 0 10px; }
+    .post-card p { color: #cfced2; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag { font-family: var(--mono); font-size: .74rem; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; }
+
+    .cta { margin: 46px 0 0; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--legendary); }
+    footer { margin-top: 64px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer a:hover { color: var(--text); }
+    @media (max-width: 560px) { .nav-links a { padding: 8px 9px; } body { font-size: 16px; } .article h2 { font-size: 1.7rem; } }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a href="../../" class="brand">Clizco</a>
+    <div class="nav-links">
+      <a href="../../">Portfolio</a>
+      <a href="../../blog/">Blog</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <header class="post-head">
+    <div class="kicker">Blog · Java / Spring Boot</div>
+    <h1 class="page-title">¿Quién cambió esto? Envers vs. un registro de actividad para Spring Boot</h1>
+    <div class="meta">Abraham Gonzalez · 2 de diciembre de 2026 · 8 min de lectura</div>
+  </header>
+  <article class="article">
+<p>Tarde o temprano, toda aplicación de negocio recibe este ticket de soporte:</p>
+<blockquote>
+<p>&quot;El vehículo 4821-KLM aparece <em>en taller</em>, pero está estacionado afuera. ¿Quién lo cambió y cuándo?&quot;</p>
+</blockquote>
+<p>Si no tienes un registro de auditoría, la respuesta honesta es &quot;ni idea&quot;. Si trabajas con Spring Boot, lo primero que todo el mundo recomienda es <strong>Hibernate Envers</strong>. Es maduro, forma parte de Hibernate y, para ciertos problemas, es exactamente lo que necesitas.</p>
+<p>Pero después de usarlo en una plataforma de gestión de flotas, me di cuenta de que la pregunta que mis usuarios hacían una y otra vez no era <em>&quot;¿cómo estaba esta fila en la revisión 37?&quot;</em>, sino <em>&quot;¿quién cambió qué, y desde dónde?&quot;</em>. Son problemas distintos. Así que construí <a href="https://github.com/Clizco/spring-audit-trail">spring-audit-trail</a> para el segundo.</p>
+<p>Este artículo compara las tres opciones con las que te vas a encontrar — <strong>la auditoría de Spring Data JPA</strong>, <strong>Envers</strong> y un <strong>registro de actividad</strong> — con código, para que elijas la que te conviene.</p>
+<h2>Opción 1: la auditoría de Spring Data JPA</h2>
+<p>Suele ser lo primero que se usa, porque viene incluido:</p>
+<pre><code class="language-java">@Entity
+@EntityListeners(AuditingEntityListener.class)
+public class Vehicle {
+    @CreatedBy      private String createdBy;
+    @LastModifiedBy private String lastModifiedBy;
+    @CreatedDate    private Instant createdAt;
+    @LastModifiedDate private Instant updatedAt;
+    // ...
+}
+</code></pre>
+<p>Más <code>@EnableJpaAuditing</code> y un bean <code>AuditorAware</code> que devuelve el usuario actual.</p>
+<p>Para lo que es, funciona muy bien: <strong>la última persona que tocó la fila, y cuándo</strong>. Pero no hay historial. Si <code>ana</code> cambia el estado y luego <code>luis</code> cambia el kilometraje, el cambio de <code>ana</code> desaparece. No puede responder el ticket.</p>
+<h2>Opción 2: Hibernate Envers</h2>
+<p>Añades <code>hibernate-envers</code> y anotas tus entidades:</p>
+<pre><code class="language-java">@Entity
+@Audited
+public class Vehicle { ... }
+</code></pre>
+<p>A partir de ahí, cada insert, update y delete crea una <strong>revisión</strong>. Envers añade una tabla <code>VEHICLE_AUD</code> que replica a <code>VEHICLE</code>, más una tabla <code>REVINFO</code> con el número de revisión y la fecha:</p>
+<pre><code>VEHICLE_AUD
+id | REV | REVTYPE | plate    | status      | mileage | workshop_id
+1  | 1   | 0       | 4821-KLM | available   | 12400   | null
+1  | 2   | 1       | 4821-KLM | in_workshop | 12650   | 1
+</code></pre>
+<p>Cada fila es un <strong>snapshot completo</strong> de la entidad en esa revisión, escrito <strong>en la misma transacción</strong> que tu cambio. Ese es el superpoder de Envers: puedes reconstruir cualquier entidad exactamente como estaba en cualquier momento, y la auditoría nunca puede contradecir a tus datos.</p>
+<h3>Cómo saber &quot;quién&quot; con Envers</h3>
+<p>De fábrica, <code>REVINFO</code> tiene un número y una fecha, pero no un usuario. Para añadirlo necesitas una entidad de revisión y un listener propios:</p>
+<pre><code class="language-java">@Entity
+@RevisionEntity(UserRevisionListener.class)
+public class UserRevision extends DefaultRevisionEntity {
+    private String username;
+    // getter + setter
+}
+
+public class UserRevisionListener implements RevisionListener {
+    @Override
+    public void newRevision(Object revision) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        ((UserRevision) revision).setUsername(auth != null ? auth.getName() : &quot;system&quot;);
+    }
+}
+</code></pre>
+<p>No es difícil, pero te toca a ti. Lo mismo pasa con la IP, la ruta o el User-Agent de la petición: Envers vive en la capa de persistencia y no sabe nada de HTTP.</p>
+<h3>Cómo saber &quot;qué cambió&quot; con Envers</h3>
+<p>Para responder el ticket, consultas las revisiones:</p>
+<pre><code class="language-java">List&lt;Object[]&gt; revisions = AuditReaderFactory.get(entityManager)
+    .createQuery()
+    .forRevisionsOfEntity(Vehicle.class, false, true)
+    .add(AuditEntity.id().eq(1L))
+    .getResultList();
+// cada fila: { snapshot de Vehicle, UserRevision, RevisionType }
+</code></pre>
+<p>Obtienes snapshots, no cambios. Para mostrar <em>&quot;status: available → in_workshop&quot;</em> tienes que comparar tú cada revisión con la anterior. (<code>@Audited(withModifiedFlag = true)</code> añade columnas <code>_MOD</code> que te dicen <em>qué</em> campos cambiaron, pero el valor anterior lo sigues leyendo de la revisión previa).</p>
+<p>Nada de esto es un defecto: así funciona un modelo de snapshots. Simplemente da más trabajo cuando lo que quieres es un historial de actividad.</p>
+<h2>Opción 3: un registro de actividad — spring-audit-trail</h2>
+<p><a href="https://github.com/Clizco/spring-audit-trail">spring-audit-trail</a> guarda <strong>una entrada por cambio, solo con los campos que cambiaron</strong>, junto con quién lo hizo y la petición HTTP de la que vino.</p>
+<p>Para instalarlo basta con la dependencia (publicada en JitPack):</p>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;com.github.Clizco.spring-audit-trail&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-audit-trail&lt;/artifactId&gt;
+    &lt;version&gt;v0.1.0&lt;/version&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Y ya está: sin anotaciones. Todas las <code>@Entity</code> quedan auditadas, el usuario sale de Spring Security y las entradas van a una tabla <code>audit_logs</code> que se crea sola la primera vez. Esta es la salida real después de que <code>ana</code> hace <code>PUT /vehicles/1</code>:</p>
+<pre><code class="language-json">{
+  &quot;action&quot;: &quot;UPDATE&quot;,
+  &quot;entityType&quot;: &quot;VEHICLE&quot;,
+  &quot;entityId&quot;: &quot;1&quot;,
+  &quot;entityName&quot;: &quot;4821-KLM&quot;,
+  &quot;changes&quot;: {
+    &quot;mileage&quot;: { &quot;old&quot;: 12400, &quot;new&quot;: 12650 },
+    &quot;status&quot;: { &quot;old&quot;: &quot;available&quot;, &quot;new&quot;: &quot;in_workshop&quot; }
+  },
+  &quot;actor&quot;: { &quot;id&quot;: &quot;ana&quot;, &quot;name&quot;: &quot;ana&quot; },
+  &quot;method&quot;: &quot;PUT&quot;,
+  &quot;path&quot;: &quot;/vehicles/1&quot;,
+  &quot;ip&quot;: &quot;0:0:0:0:0:0:0:1&quot;,
+  &quot;userAgent&quot;: &quot;curl/8.21.0&quot;,
+  &quot;timestamp&quot;: &quot;2026-12-01T11:18:52.073551Z&quot;
+}
+</code></pre>
+<p>Ticket de soporte respondido, en una sola fila.</p>
+<h3>Cómo funciona</h3>
+<ul>
+<li><strong>El diff sale del propio Hibernate.</strong> La librería registra listeners de eventos de Hibernate y lee el estado anterior y el nuevo que Hibernate ya calculó en su dirty checking. Así que registra lo que realmente llegó a la base de datos, no lo que el controlador <em>quería</em> enviar.</li>
+<li><strong>Una entrada por entidad por transacción.</strong> Crear y luego actualizar en la misma transacción se convierte en un único <code>CREATE</code> con el estado final. Una transacción que hace rollback no escribe nada.</li>
+<li><strong>El contexto HTTP se captura solo</strong>: método, ruta, IP y User-Agent. Fuera de una petición (tareas programadas, procesos batch), el usuario es <code>SYSTEM</code>.</li>
+<li><strong>Los secretos nunca llegan al log.</strong> Campos como <code>password</code>, <code>token</code> o <code>apiKey</code> se descartan, y puedes añadir los tuyos.</li>
+</ul>
+<p>Para leer el historial:</p>
+<pre><code class="language-java">@GetMapping(&quot;/audit-logs&quot;)
+AuditPage auditLogs(@RequestParam String entityId) {
+    return store.find(new AuditFilter(&quot;VEHICLE&quot;, entityId, null, null, null, null), 0, 20);
+}
+</code></pre>
+<p>Y para excluir lo que no quieras auditar:</p>
+<pre><code class="language-java">@Entity
+@AuditEntity(&quot;FLEET_VEHICLE&quot;)   // cambia el nombre del tipo de entidad en el log
+public class Vehicle {
+    @AuditIgnore                // nunca se registra
+    private String internalNotes;
+}
+</code></pre>
+<h3>La contrapartida (léela antes de usarla)</h3>
+<p>Para no hacer más lenta ni romper nunca tu petición, las entradas se escriben <strong>después del commit</strong>, por defecto en un hilo en segundo plano. Eso significa que la entrega es <strong>best effort</strong>: si la aplicación se cae, se pueden perder entradas que estaban en cola, y no está garantizado que el log sea consistente con tus datos. Si el almacenamiento falla, tu petición se completa igual y el error va a un <code>AuditErrorHandler</code>.</p>
+<p>También tiene límites: las colecciones (<code>@OneToMany</code>, <code>@ManyToMany</code>) no se comparan, los <code>UPDATE</code>/<code>DELETE</code> masivos en JPQL se saltan los eventos de Hibernate, y solo funciona con Hibernate.</p>
+<p>Si necesitas una auditoría con validez legal que haga commit de forma atómica con tus datos, <strong>usa Envers</strong>.</p>
+<h2>Comparación lado a lado</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Auditoría de Spring Data</th>
+<th>Envers</th>
+<th>spring-audit-trail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Historial de cambios</td>
+<td>❌ solo el último</td>
+<td>✅ una revisión por cambio</td>
+<td>✅ una entrada por cambio</td>
+</tr>
+<tr>
+<td>Qué se guarda</td>
+<td>4 columnas en tu tabla</td>
+<td>snapshot completo por revisión</td>
+<td>solo los campos cambiados, <code>{ old, new }</code></td>
+</tr>
+<tr>
+<td>Quién</td>
+<td>✅ <code>AuditorAware</code></td>
+<td><code>RevisionListener</code> propio</td>
+<td>✅ automático (Spring Security)</td>
+</tr>
+<tr>
+<td>Contexto HTTP</td>
+<td>❌</td>
+<td>❌</td>
+<td>✅ automático</td>
+</tr>
+<tr>
+<td>Esquema</td>
+<td>columnas en cada entidad</td>
+<td>tabla <code>_AUD</code> por entidad + <code>REVINFO</code></td>
+<td>una tabla <code>audit_logs</code></td>
+</tr>
+<tr>
+<td>Configuración por entidad</td>
+<td>anotaciones</td>
+<td><code>@Audited</code></td>
+<td>ninguna</td>
+</tr>
+<tr>
+<td>Misma transacción que los datos</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌ después del commit</td>
+</tr>
+<tr>
+<td>Reconstruir la entidad en el pasado</td>
+<td>❌</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+</tbody></table></div>
+<h2>¿Cuál deberías usar?</h2>
+<ul>
+<li><strong>&quot;¿Quién tocó esta fila por última vez?&quot;</strong> → la auditoría de Spring Data JPA.</li>
+<li><strong>&quot;¿Cómo estaba esta entidad el 3 de marzo?&quot;</strong>, o la auditoría tiene que ser transaccional (finanzas, salud, cumplimiento normativo) → <strong>Envers</strong>.</li>
+<li><strong>&quot;Muéstrame quién cambió qué, y desde dónde&quot;</strong> — un historial de actividad para administradores y soporte → <strong>spring-audit-trail</strong>.</li>
+</ul>
+<p>Tampoco se excluyen entre sí: muchas aplicaciones estarían bien servidas con la auditoría de Spring Data en la fila <em>y</em> un registro de actividad para el historial.</p>
+<h2>Pruébalo</h2>
+<p>El repo incluye una pequeña API de flotas (vehículos y talleres) con dos usuarios de demo, H2 por defecto y un perfil para PostgreSQL:</p>
+<pre><code class="language-bash">git clone https://github.com/Clizco/spring-audit-trail
+cd spring-audit-trail
+./mvnw -pl example -am spring-boot:run
+</code></pre>
+<pre><code class="language-bash">curl -u ana:ana-password -X PUT localhost:8080/vehicles/1 \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&quot;plate&quot;:&quot;4821-KLM&quot;,&quot;status&quot;:&quot;in_workshop&quot;,&quot;mileage&quot;:12650,&quot;workshopId&quot;:1}&#39;
+
+curl -u ana:ana-password &quot;localhost:8080/audit-logs?entityType=VEHICLE&amp;entityId=1&quot;
+</code></pre>
+<p>Tiene licencia MIT y es joven (v0.1.0), así que cualquier comentario es muy bienvenido, sobre todo qué necesitarías antes de usarla en producción. Lo siguiente en la lista es comparar colecciones y añadir más tipos de almacenamiento.</p>
+<div class="cta"><p style="margin:0">👉 <strong><a href="https://github.com/Clizco/spring-audit-trail">github.com/Clizco/spring-audit-trail</a></strong> — si te resulta útil, una ⭐ ayuda a que otros desarrolladores la encuentren.</p></div>
+<p><em>¿Usas Express? La misma idea para Node está en <a href="https://github.com/Clizco/express-audit-trail">express-audit-trail</a>.</em></p>
+
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Abraham Gonzalez · Clizco</span>
+    <span><a href="../../">Portfolio</a> · <a href="../../blog/">Blog</a> · <a href="https://github.com/Clizco">GitHub</a></span>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>if (window.hljs) hljs.highlightAll();</script>
+</body>
+</html>
