@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your request logs are not an audit trail (and how to add one to Express in one line) · Clizco</title>
+  <link rel="canonical" href="https://clizco.github.io/blog/express-audit-trail-en/" />
+  <link rel="alternate" hreflang="es" href="https://clizco.github.io/blog/express-audit-trail/" />
+  <link rel="alternate" hreflang="en" href="https://clizco.github.io/blog/express-audit-trail-en/" />
+  <meta name="description" content="Morgan tells you a PUT happened. It doesn't tell you who changed which record, from what to what. Here's how to get a real audit trail in Express without touching every route." />
+  <meta property="og:title" content="Your request logs are not an audit trail (and how to add one to Express in one line) · Clizco" />
+  <meta property="og:description" content="Morgan tells you a PUT happened. It doesn't tell you who changed which record, from what to what. Here's how to get a real audit trail in Express without touching every route." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://clizco.github.io/blog/express-audit-trail-en/" />
+  <meta property="og:image" content="https://clizco.github.io/img/vista-previa.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../img/icono.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <style>
+    :root {
+      --bg: #0a0a0c; --bg-2: #101013; --card: #16161a; --card-2: #1e1e24; --line: #2e2e36;
+      --text: #f3f2ee; --muted: #a3a2a8; --red: #e02a22; --red-hi: #ff4a3d; --shield: #39d0ff;
+      --legendary: #ffb81c; --green: #7ee05a; --k: 14px;
+      --display: "Barlow Condensed", Impact, sans-serif; --hud: "Chakra Petch", system-ui, sans-serif;
+      --sans: "Barlow", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--sans); font-size: 17px; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: repeating-linear-gradient(115deg, rgba(255,255,255,.012) 0 2px, transparent 2px 14px); }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(760px, calc(100% - 32px)); margin-inline: auto; }
+    :focus-visible { outline: 2px solid var(--shield); outline-offset: 2px; }
+
+    .nav { position: sticky; top: 0; z-index: 60; background: rgba(10,10,12,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav .wrap { width: min(1200px, calc(100% - 32px)); display: flex; align-items: center; gap: 18px; height: 66px; }
+    .brand { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.45rem; text-transform: uppercase; }
+    .nav-links { margin-left: auto; display: flex; gap: 4px; font-family: var(--hud); font-weight: 600; font-size: .86rem; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+    .nav-links a { padding: 8px 14px; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+    .nav-links a:hover, .nav-links a[aria-current] { color: var(--text); background: var(--card-2); }
+
+    .kicker { font-family: var(--hud); font-size: .78rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--red-hi); }
+    .page-title { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; line-height: .95; font-size: clamp(2.3rem, 6.5vw, 3.8rem); margin: 10px 0 16px; overflow-wrap: anywhere; }
+    .meta { color: var(--muted); font-family: var(--hud); font-size: .86rem; letter-spacing: .4px; }
+    header.post-head { padding: 56px 0 30px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+
+    .article h2 { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 2rem; line-height: 1; margin: 46px 0 14px; color: var(--text); }
+    .article h3 { font-family: var(--hud); font-weight: 700; font-size: 1.15rem; margin: 30px 0 10px; color: var(--shield); }
+    .article p, .article ul, .article blockquote, .article pre, .article table { margin-bottom: 18px; }
+    .article ul { padding-left: 22px; }
+    .article li { margin-bottom: 8px; }
+    .article li::marker { color: var(--red-hi); }
+    .article a { color: var(--shield); border-bottom: 1px solid rgba(57,208,255,.35); }
+    .article a:hover { border-bottom-color: var(--shield); }
+    .article strong { color: #fff; }
+    .article em { color: #d9d8dc; }
+    .article blockquote { border-left: 3px solid var(--red); background: var(--card); padding: 14px 18px; color: #d9d8dc; }
+    .article blockquote p { margin: 0; }
+    .article code { font-family: var(--mono); font-size: .86em; background: var(--card-2); padding: 2px 6px; }
+    .article pre { background: var(--card) !important; border: 1px solid var(--line); padding: 16px 18px; overflow-x: auto; font-size: .84rem; line-height: 1.55; }
+    .article pre code { background: none; padding: 0; font-size: inherit; }
+    .article pre code.hljs { background: none; padding: 0; }
+    .table-scroll { overflow-x: auto; margin-bottom: 18px; border: 1px solid var(--line); }
+    .article table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .92rem; margin: 0; }
+    .article th, .article td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .article th { font-family: var(--hud); font-size: .8rem; letter-spacing: .5px; text-transform: uppercase; background: var(--card-2); }
+    .article tr:last-child td { border-bottom: 0; }
+
+    .post-card { display: block; background: var(--card); border: 1px solid var(--line); padding: 24px; margin-bottom: 16px; clip-path: polygon(var(--k) 0, 100% 0, 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, 0 100%, 0 var(--k)); transition: border-color .15s, transform .15s; }
+    .post-card:hover { border-color: var(--red-hi); transform: translateY(-2px); }
+    .post-card h2 { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 1.7rem; line-height: 1.02; margin: 8px 0 10px; }
+    .post-card p { color: #cfced2; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag { font-family: var(--mono); font-size: .74rem; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; }
+    .lang-badge { display: inline-block; font-family: var(--hud); font-size: .7rem; font-weight: 700; letter-spacing: .6px; padding: 1px 7px; margin-left: 8px; background: var(--text); color: var(--bg); vertical-align: 1px; }
+    .other-lang { display: inline-flex; gap: 8px; align-items: center; margin-top: 14px; font-family: var(--hud); font-size: .84rem; font-weight: 600; letter-spacing: .4px; color: var(--shield); border: 1px solid var(--line); padding: 6px 12px; }
+    .other-lang:hover { border-color: var(--shield); background: var(--card-2); }
+
+    .cta { margin: 46px 0 0; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--legendary); }
+    footer { margin-top: 64px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer a:hover { color: var(--text); }
+    @media (max-width: 560px) { .nav-links a { padding: 8px 9px; } body { font-size: 16px; } .article h2 { font-size: 1.7rem; } }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a href="../../" class="brand">Clizco</a>
+    <div class="nav-links">
+      <a href="../../">Portfolio</a>
+      <a href="../../blog/">Blog</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <header class="post-head">
+    <div class="kicker">Blog · Node.js / Express</div>
+    <h1 class="page-title">Your request logs are not an audit trail (and how to add one to Express in one line)</h1>
+    <div class="meta">Abraham Gonzalez · December 2, 2026 · 7 min read</div>
+    <a class="other-lang" href="../express-audit-trail/" hreflang="es" lang="es">Leer en español →</a>
+  </header>
+  <article class="article">
+<p>Here&#39;s a support ticket I&#39;ve received more than once:</p>
+<blockquote>
+<p>&quot;The customer&#39;s address changed last week and their order went to the wrong place. Who changed it?&quot;</p>
+</blockquote>
+<p>The first thing I did was open the logs. And there it was:</p>
+<pre><code>PUT /api/customers/381 200 42ms
+</code></pre>
+<p>That&#39;s it. A request happened. No user, no idea what the address was before, no idea what it was changed to. The logs were doing their job — <strong>request logs are for debugging and monitoring</strong> — but that&#39;s not what I needed.</p>
+<p>What I needed was an <strong>audit trail</strong>: a record of <em>who</em> changed <em>what</em>, <em>when</em>, and <em>from where</em>. This post is about the difference, the usual ways to get one in Node, and the small library I ended up extracting from a production project: <a href="https://github.com/Clizco/express-audit-trail">express-audit-trail</a>.</p>
+<h2>Request logs vs. audit trails</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Request log (morgan, pino-http)</th>
+<th>Audit trail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Question it answers</td>
+<td>&quot;Is the API healthy? Why was this slow?&quot;</td>
+<td>&quot;Who changed this, and what was it before?&quot;</td>
+</tr>
+<tr>
+<td>Records</td>
+<td>every request: method, path, status, time</td>
+<td>only changes: creates, updates, deletes</td>
+</tr>
+<tr>
+<td>Who</td>
+<td>not by default</td>
+<td>✅ the authenticated user</td>
+</tr>
+<tr>
+<td>What changed</td>
+<td>not by default</td>
+<td>✅ the entity, its id, the new values (and ideally the old ones)</td>
+</tr>
+<tr>
+<td>Lifetime</td>
+<td>days or weeks, rotated</td>
+<td>months or years, queryable</td>
+</tr>
+<tr>
+<td>Audience</td>
+<td>developers, ops</td>
+<td>support, admins, auditors</td>
+</tr>
+</tbody></table></div>
+<p>You <em>can</em> bend a request logger into an audit log — log the body, add the user, filter out GETs, scrub passwords, ship it to a database you can query… — but at that point you&#39;re building an audit trail, just a fragile one.</p>
+<h2>The usual options in Node</h2>
+<p><strong>1. Log by hand in every route.</strong></p>
+<pre><code class="language-js">await auditLog.create({ userId: req.user.id, action: &quot;UPDATE&quot;, entity: &quot;customer&quot;, entityId: id, changes: req.body });
+</code></pre>
+<p>Works on day one. By month six, half the new routes don&#39;t have it, and one of them logs <code>req.body</code> with a password in it.</p>
+<p><strong>2. Database triggers.</strong> They catch <em>every</em> change, even from scripts and migrations, inside the same transaction. But the database doesn&#39;t know which app user made the request unless you pass it in (for example with a session variable in PostgreSQL on every connection), and the logic lives in SQL that&#39;s hard to test and easy to forget during migrations.</p>
+<p><strong>3. ORM hooks</strong> (Mongoose middleware, Sequelize hooks, Prisma client extensions). Closer to the data, but tied to one ORM, and they still don&#39;t know about the HTTP request — you end up threading the user through with <code>AsyncLocalStorage</code>.</p>
+<p><strong>4. Middleware at the HTTP layer.</strong> This is the one place where you know <strong>both</strong> the user (your auth middleware already put it on <code>req.user</code>) <strong>and</strong> the data (<code>req.body</code>, <code>req.params</code>, the response). That&#39;s the approach I went with.</p>
+<h2>express-audit-trail</h2>
+<pre><code class="language-bash">npm install express-audit-trail
+</code></pre>
+<pre><code class="language-js">import { auditTrail, mysqlStore } from &quot;express-audit-trail&quot;;
+
+app.use(express.json());
+app.use(authMiddleware); // sets req.user = { id, email, role }
+app.use(auditTrail({ store: mysqlStore(pool) }));
+</code></pre>
+<p>One line, mounted after your body parser and auth middleware. From then on, every successful <code>POST</code>, <code>PUT</code>, <code>PATCH</code> and <code>DELETE</code> produces an entry like this:</p>
+<pre><code class="language-json">{
+  &quot;action&quot;: &quot;UPDATE&quot;,
+  &quot;entityType&quot;: &quot;VEHICLES&quot;,
+  &quot;entityId&quot;: &quot;42&quot;,
+  &quot;entityName&quot;: &quot;ABC-123&quot;,
+  &quot;changes&quot;: { &quot;status&quot;: &quot;in_workshop&quot; },
+  &quot;before&quot;: { &quot;status&quot;: &quot;available&quot; },
+  &quot;actor&quot;: { &quot;id&quot;: 7, &quot;email&quot;: &quot;ana@example.com&quot;, &quot;role&quot;: &quot;admin&quot; },
+  &quot;method&quot;: &quot;PUT&quot;,
+  &quot;path&quot;: &quot;/vehicles/42&quot;,
+  &quot;statusCode&quot;: 200,
+  &quot;ip&quot;: &quot;203.0.113.10&quot;,
+  &quot;userAgent&quot;: &quot;Mozilla/5.0 ...&quot;,
+  &quot;timestamp&quot;: &quot;2026-10-05T14:32:10.000Z&quot;
+}
+</code></pre>
+<p>It came out of a fleet-management platform where it keeps the change history of 18 API modules, so it&#39;s been through real traffic.</p>
+<h3>What it figures out on its own</h3>
+<ul>
+<li><strong>The action</strong> from the HTTP method: <code>POST</code> → <code>CREATE</code>, <code>PUT</code>/<code>PATCH</code> → <code>UPDATE</code>, <code>DELETE</code> → <code>DELETE</code>.</li>
+<li><strong>The entity type</strong> from the URL: <code>/api/exit-orders/7</code> → <code>EXIT_ORDERS</code> (set <code>basePath: &quot;/api&quot;</code> so it doesn&#39;t become <code>API</code>).</li>
+<li><strong>The entity id</strong> from the JSON response (<code>id</code>, <code>_id</code>, <code>insertId</code>), then <code>req.params.id</code>, then <code>req.body.id</code> — so creates get the id your database just generated.</li>
+<li><strong>A readable name</strong> from <code>name</code>, <code>title</code>, <code>email</code>, <code>username</code> or <code>slug</code>, so the log says <code>ABC-123</code> and not just <code>42</code>.</li>
+<li><strong>The user</strong> from <code>req.user</code>, or whatever you return from <code>getActor(req)</code>.</li>
+</ul>
+<p>Failed requests (4xx, 5xx) aren&#39;t recorded: nothing changed.</p>
+<h3>Secrets never reach the log</h3>
+<p>This is the bug I&#39;ve seen most often in hand-rolled audit logs. <code>password</code>, <code>token</code>, <code>secret</code>, <code>apiKey</code>, <code>cookie</code>, <code>cardNumber</code>, <code>cvv</code> and friends are removed <strong>at any depth</strong>, and in any naming style: <code>password</code> also catches <code>user_password</code>, <code>userPassword</code> and <code>PASSWORD_HASH</code> — but not <code>passwordless</code>. Add your own with <code>redact: [&quot;ssn&quot;]</code>.</p>
+<h3>Before and after</h3>
+<p>An HTTP middleware sees what the client <em>sent</em>, not what the row looked like before. For the routes where that matters, tell it:</p>
+<pre><code class="language-js">import { setAudit } from &quot;express-audit-trail&quot;;
+
+app.put(&quot;/api/customers/:id&quot;, async (req, res) =&gt; {
+  const before = await customers.findById(req.params.id);
+  const updated = await customers.update(req.params.id, req.body);
+
+  setAudit(res, { before, meta: { reason: req.body.reason } });
+  res.json(updated);
+});
+</code></pre>
+<p>Now the entry has <code>before: { address: &quot;Calle Mayor 1&quot; }</code> next to <code>changes: { address: &quot;Calle Menor 9&quot; }</code> — which is exactly what the support ticket needed. <code>setAudit</code> also lets a route rename the entity, override the name, or opt out with <code>{ skip: true }</code>.</p>
+<h3>It never slows down or breaks a request</h3>
+<p>The entry is built on the response&#39;s <code>finish</code> event, <strong>after</strong> the client already has its answer. If the store is down, or your <code>getActor</code> throws, the error goes to <code>onError</code> (by default <code>console.error</code>) and the request is unaffected. An audit log that can take your API down is worse than no audit log.</p>
+<h3>Storage</h3>
+<pre><code class="language-js">mysqlStore(pool)      // MySQL / MariaDB, creates `audit_logs` on first write
+postgresStore(pool)   // PostgreSQL, JSONB columns and indexes
+memoryStore()         // tests and demos
+</code></pre>
+<p>Or anything with a <code>save</code> method:</p>
+<pre><code class="language-js">const mongoStore = { save: (entry) =&gt; db.collection(&quot;audit_logs&quot;).insertOne(entry) };
+</code></pre>
+<h2>The trade-offs (be honest with yourself)</h2>
+<p>The HTTP layer is a great place for an audit trail, but it&#39;s not magic:</p>
+<ul>
+<li><strong>It records the request, not the database.</strong> <code>changes</code> is the (redacted) request body. If a route transforms the data before saving, or a trigger changes other rows, the log won&#39;t see it. Use <code>setAudit</code> when the difference matters.</li>
+<li><strong>Only HTTP traffic.</strong> Cron jobs, queue workers, migrations and manual SQL are invisible to it. If those change important data, audit them separately — or use triggers.</li>
+<li><strong>Best effort, not transactional.</strong> The entry is written after the response. If the process crashes in between, or the store fails, that entry is lost (and reported to <code>onError</code>). If you need an audit log that&#39;s guaranteed to commit with your data — finance, healthcare, compliance — write it in the same database transaction instead.</li>
+</ul>
+<p>For the use case it&#39;s built for — <em>&quot;show support and admins who changed what&quot;</em> — those trade-offs have been well worth it: one line covers every route you have today and every route someone adds tomorrow.</p>
+<h2>Try it in 30 seconds</h2>
+<p>No database needed:</p>
+<pre><code class="language-js">import express from &quot;express&quot;;
+import { auditTrail, memoryStore } from &quot;express-audit-trail&quot;;
+
+const store = memoryStore();
+const app = express();
+
+app.use(express.json());
+app.use(auditTrail({ store }));
+
+app.post(&quot;/products&quot;, (req, res) =&gt; res.status(201).json({ id: 1, ...req.body }));
+app.get(&quot;/audit-logs&quot;, (_req, res) =&gt; res.json(store.entries));
+
+app.listen(3000);
+</code></pre>
+<pre><code class="language-bash">curl -X POST localhost:3000/products -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;name&quot;:&quot;Laptop&quot;,&quot;password&quot;:&quot;hunter2&quot;}&#39;
+curl localhost:3000/audit-logs
+</code></pre>
+<p>You&#39;ll see a <code>CREATE</code> for <code>PRODUCTS</code>, id <code>1</code>, name <code>Laptop</code> — and no password.</p>
+<p>It&#39;s TypeScript, ESM and CommonJS, supports Express 4 and 5, and has zero runtime dependencies. MIT-licensed.</p>
+<div class="cta"><p style="margin:0">👉 <strong><a href="https://github.com/Clizco/express-audit-trail">github.com/Clizco/express-audit-trail</a></strong> — issues and PRs are welcome (a MongoDB or SQLite store would be a great first contribution), and if it saves you some time, a ⭐ helps other developers find it.</p></div>
+<p><em>Using Spring Boot? I wrote about the same problem from the Hibernate side: <a href="../spring-audit-trail-vs-envers-en/">Envers vs. an activity log for Spring Boot</a>.</em></p>
+
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Abraham Gonzalez · Clizco</span>
+    <span><a href="../../">Portfolio</a> · <a href="../../blog/">Blog</a> · <a href="https://github.com/Clizco">GitHub</a></span>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>if (window.hljs) hljs.highlightAll();</script>
+</body>
+</html>
