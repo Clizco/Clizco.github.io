@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>¿Quién cambió esto? Envers vs. un registro de actividad para Spring Boot · Clizco</title>
+  <link rel="canonical" href="https://clizco.github.io/blog/spring-audit-trail-vs-envers/" />
+  <link rel="alternate" hreflang="es" href="https://clizco.github.io/blog/spring-audit-trail-vs-envers/" />
+  <link rel="alternate" hreflang="en" href="https://clizco.github.io/blog/spring-audit-trail-vs-envers-en/" />
   <meta name="description" content="Hibernate Envers es la respuesta por defecto para auditar en Spring Boot. Cuándo es la opción correcta, cuándo no, y la pequeña librería que construí para el otro caso." />
   <meta property="og:title" content="¿Quién cambió esto? Envers vs. un registro de actividad para Spring Boot · Clizco" />
   <meta property="og:description" content="Hibernate Envers es la respuesta por defecto para auditar en Spring Boot. Cuándo es la opción correcta, cuándo no, y la pequeña librería que construí para el otro caso." />
@@ -71,6 +74,9 @@
     .post-card p { color: #cfced2; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
     .tag { font-family: var(--mono); font-size: .74rem; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; }
+    .lang-badge { display: inline-block; font-family: var(--hud); font-size: .7rem; font-weight: 700; letter-spacing: .6px; padding: 1px 7px; margin-left: 8px; background: var(--text); color: var(--bg); vertical-align: 1px; }
+    .other-lang { display: inline-flex; gap: 8px; align-items: center; margin-top: 14px; font-family: var(--hud); font-size: .84rem; font-weight: 600; letter-spacing: .4px; color: var(--shield); border: 1px solid var(--line); padding: 6px 12px; }
+    .other-lang:hover { border-color: var(--shield); background: var(--card-2); }
 
     .cta { margin: 46px 0 0; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--legendary); }
     footer { margin-top: 64px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
@@ -94,6 +100,7 @@
     <div class="kicker">Blog · Java / Spring Boot</div>
     <h1 class="page-title">¿Quién cambió esto? Envers vs. un registro de actividad para Spring Boot</h1>
     <div class="meta">Abraham Gonzalez · 2 de diciembre de 2026 · 8 min de lectura</div>
+    <a class="other-lang" href="../spring-audit-trail-vs-envers-en/" hreflang="en" lang="en">Read in English →</a>
   </header>
   <article class="article">
 <p>Tarde o temprano, toda aplicación de negocio recibe este ticket de soporte:</p>
