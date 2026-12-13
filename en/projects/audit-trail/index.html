@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit trail | Abraham Gonzalez</title>
+  <meta name="description" content="They answer “who changed this, and what was it before?” in any application built with Spring Boot or Express.">
+  <link rel="canonical" href="https://clizco.github.io/en/projects/audit-trail/">
+  <link rel="alternate" hreflang="es" href="https://clizco.github.io/proyectos/auditoria/">
+  <link rel="alternate" hreflang="en" href="https://clizco.github.io/en/projects/audit-trail/">
+  <meta property="og:title" content="Audit trail | Abraham Gonzalez">
+  <meta property="og:description" content="They answer “who changed this, and what was it before?” in any application built with Spring Boot or Express.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://clizco.github.io/en/projects/audit-trail/">
+  <meta property="og:image" content="https://clizco.github.io/img/vista-previa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f6f8">
+  <link rel="icon" href="../../../img/icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../../../css/sitio.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="cabecera"><div class="marco">
+  <a class="marca" href="../../../en/">Abraham Gonzalez</a>
+  <nav aria-label="Main"><a href="../../../en/#proyectos">Projects</a><a href="../../../en/#experiencia">Experience</a><a href="../../../blog/">Blog</a><a href="../../../en/#contacto">Contact</a></nav>
+  <a class="idioma" href="../../../proyectos/auditoria/" hreflang="es" lang="es">Español</a>
+</div></header>
+<main id="contenido" class="marco">
+<header class="caso-cab">
+  <a class="volver" href="../../../en/#proyectos">← All projects</a>
+  <h1>From a client's question to two open libraries</h1>
+  <p class="entrada">The change log I built for Koli didn't depend on Koli. I extracted it, published it for Node.js and then rebuilt it for Java.</p>
+  <dl class="datos"><div><dt>My role</dt><dd>Author</dd></div><div><dt>Published on</dt><dd>npm and JitPack</dd></div><div><dt>License</dt><dd>MIT, free to use</dd></div><div><dt>Languages</dt><dd>Java and TypeScript</dd></div></dl>
+</header>
+<figure class="cuerpo"><pre class="registro" tabindex="0">{
+  <b>"action"</b>: <i>"UPDATE"</i>,
+  <b>"entityType"</b>: <i>"VEHICLE"</i>,
+  <b>"entityName"</b>: <i>"4821-KLM"</i>,
+  <b>"changes"</b>: {
+    <b>"mileage"</b>: { "old": <i>12400</i>, "new": <i>12650</i> },
+    <b>"status"</b>: { "old": <i>"available"</i>, "new": <i>"in_workshop"</i> }
+  },
+  <b>"actor"</b>: { "id": <i>"ana"</i> },
+  <b>"method"</b>: <i>"PUT"</i>, <b>"path"</b>: <i>"/vehicles/1"</i>,
+  <b>"timestamp"</b>: <i>"2026-12-01T11:18:52Z"</i>
+}</pre><figcaption>Entry left by spring-audit-trail when a vehicle is edited.</figcaption></figure>
+<section class="texto"><h2>The problem</h2><div class="cuerpo"><p>Sooner or later someone asks who changed a record. Answering by hand means writing a log line in every operation, and forgetting one is enough to be left without an answer.</p><p>The database knows what changed but not which person asked for it. The application knows the person but not always what ended up being saved. The two had to be joined.</p></div></section>
+<section class="texto"><h2 class="ancho">How it's built</h2><div class="ancho esquema" style="--n:4"><div><h3>Request</h3><ul><li>Identified user</li><li>Address, path and device</li></ul></div><div><h3>Your application</h3><ul><li>Spring Boot or Express</li><li>No changes to your business code</li></ul></div><div><h3>Library</h3><ul><li>Detects the fields that changed</li><li>Removes passwords and keys</li></ul></div><div><h3>Store</h3><ul><li>Database or memory</li><li>Or whichever you plug in</li></ul></div></div></section>
+<section class="texto"><h2>Decisions</h2><div class="cuerpo"><div class="decision"><h3>Store what reached the database</h3><p>In the Java version, the difference comes from Hibernate itself. It records the real change, with the old and new values, instead of what the screen thought it was sending.</p></div><div class="decision"><h3>A failing log doesn't break the application</h3><p>The entry is written after the operation completes. If the store fails, the error is reported and the user keeps working.</p><p>That has a price: the entry isn't saved in the same transaction as the data. Anyone who needs that guarantee is better off with Hibernate Envers, and the documentation says so.</p></div><div class="decision"><h3>Secrets are never stored</h3><p>Fields that look like passwords, tokens or keys are removed before writing, with nothing to configure.</p></div><div class="decision"><h3>Saying what it doesn't do</h3><p>The documentation explains its limits, such as bulk operations not going through the log. I'd rather someone rule it out in time than find out in production.</p></div></div></section>
+<section class="texto"><h2>Outcome</h2><div class="cuerpo"><ul class="hechos"><li>Born in a production platform with 18 modules.</li><li>Published as open source with documentation, examples and automated tests.</li><li>The Node.js version needs no other dependencies.</li></ul></div></section>
+<section class="texto"><h2>Technologies</h2><div class="cuerpo"><p>Java 21, Spring Boot 4, Hibernate, TypeScript, Express</p></div></section>
+<section class="texto"><h2>Links</h2><div class="cuerpo"><div class="acciones"><a class="sigue" href="https://github.com/Clizco/spring-audit-trail">spring-audit-trail</a><a class="sigue" href="https://github.com/Clizco/express-audit-trail">express-audit-trail</a><a class="sigue" href="https://www.npmjs.com/package/express-audit-trail">npm</a></div></div></section>
+<div class="cierre"><img class="firma" src="../../../img/firma.svg" alt="Clizco" width="754" height="261"><div><span class="suave">Next case</span><br><a href="../../../en/projects/getpack/">GetPack</a></div></div>
+</main>
+<footer class="pie"><div class="marco">
+  <ul><li><a href="https://github.com/Clizco">GitHub</a></li><li><a href="https://www.linkedin.com/in/abraham-gonzalez-dev">LinkedIn</a></li><li><a href="mailto:gonzalezad06@gmail.com">gonzalezad06@gmail.com</a></li></ul>
+  <span>© 2026 Abraham Gonzalez</span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetPack | Abraham Gonzalez</title>
+  <meta name="description" content="Shipping and commerce platform: a US mailbox, tracking, a local merchant shop, a driver network and payments.">
+  <link rel="canonical" href="https://clizco.github.io/en/projects/getpack/">
+  <link rel="alternate" hreflang="es" href="https://clizco.github.io/proyectos/getpack/">
+  <link rel="alternate" hreflang="en" href="https://clizco.github.io/en/projects/getpack/">
+  <meta property="og:title" content="GetPack | Abraham Gonzalez">
+  <meta property="og:description" content="Shipping and commerce platform: a US mailbox, tracking, a local merchant shop, a driver network and payments.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://clizco.github.io/en/projects/getpack/">
+  <meta property="og:image" content="https://clizco.github.io/img/vista-previa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f6f8">
+  <link rel="icon" href="../../../img/icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../../../css/sitio.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="cabecera"><div class="marco">
+  <a class="marca" href="../../../en/">Abraham Gonzalez</a>
+  <nav aria-label="Main"><a href="../../../en/#proyectos">Projects</a><a href="../../../en/#experiencia">Experience</a><a href="../../../blog/">Blog</a><a href="../../../en/#contacto">Contact</a></nav>
+  <a class="idioma" href="../../../proyectos/getpack/" hreflang="es" lang="es">Español</a>
+</div></header>
+<main id="contenido" class="marco">
+<header class="caso-cab">
+  <a class="volver" href="../../../en/#proyectos">← All projects</a>
+  <h1>GetPack: shipping, shop and payments on one platform</h1>
+  <p class="entrada">Customers, merchants, drivers and the operations team work on the same data, each from their own application.</p>
+  <dl class="datos"><div><dt>My role</dt><dd>Full stack developer</dd></div><div><dt>Period</dt><dd>Since 05/2025</dd></div><div><dt>Status</dt><dd>In production</dd></div><div><dt>Platforms</dt><dd>Web, iOS and Android</dd></div></dl>
+</header>
+<div class="vista"><img src="../../../img/getpack-1-tienda.webp" alt="GetPack shop with products from local merchants" width="1247" height="607" fetchpriority="high"></div>
+<section class="texto"><h2>The problem</h2><div class="cuerpo"><p>A package goes through many hands: the buyer, the merchant, the driver and the team that fixes whatever goes wrong. When each works from different information, you get disputed charges and lost deliveries.</p><p>The challenge was to have four kinds of users share one system, with real money involved, and never see what isn't theirs.</p></div></section>
+<section class="texto"><h2 class="ancho">How it's built</h2><div class="ancho esquema" style="--n:3"><div><h3>Applications</h3><ul><li>Customers and merchants (iOS, Android)</li><li>Drivers (iOS, Android)</li><li>Admin panel (web)</li></ul></div><div><h3>API</h3><ul><li>Node.js and Express</li><li>Business rules in 40 services</li><li>Real-time chat</li><li>7 scheduled jobs</li></ul></div><div><h3>Data and services</h3><ul><li>MariaDB, 29 core tables</li><li>Yappy for payments</li><li>Firebase for push and sign-in</li><li>Transactional email</li></ul></div></div></section>
+<section class="texto"><h2>Decisions</h2><div class="cuerpo"><div class="decision"><h3>Payment is confirmed on the server</h3><p>When someone pays with Yappy, their phone immediately shows that it went well. That message is only a courtesy: a dropped connection or a tampered request could show the same thing.</p><p>The order changes to paid only when Yappy notifies the server and that notice's signature is valid.</p></div><div class="decision"><h3>Tests run on a real database</h3><p>Mocking the database makes tests faster but hides SQL, constraint and transaction errors. The 123 integration tests run against a real MariaDB that is reset on every run, including in GitHub Actions on every change.</p><p>Some of those tests guard security: nobody can raise their own role from their profile or read another person's points.</p></div><div class="decision"><h3>Delivery pricing is drawn on a map</h3><p>Operations draws and adjusts coverage zones on the map, and the price comes from the zone. Changing a rate no longer depends on a developer.</p><figure><img src="../../../img/getpack-3-tarifas.webp" alt="Delivery rates on the GetPack portal." width="1257" height="591" loading="lazy"><figcaption>Delivery rates on the GetPack portal.</figcaption></figure></div><div class="decision"><h3>Every database change is on record</h3><p>The 49 migrations are applied in order, each in its own transaction. The system stores a checksum of every file and warns if someone edits one that was already applied.</p></div><div class="decision"><h3>Apps update without waiting for the store</h3><p>Instead of paying for an external service, the server itself delivers the updates. Each app checks for a new version on launch and installs it.</p></div></div></section>
+<div class="galeria alta"><img src="../../../img/getpack-5-producto-2.webp" alt="GetPack, app" width="800" height="1732" loading="lazy"><img src="../../../img/getpack-4-producto.webp" alt="GetPack, app" width="800" height="1732" loading="lazy"><img src="../../../img/getpack-6-checkout.webp" alt="GetPack, app" width="800" height="1732" loading="lazy"></div>
+<section class="texto"><h2>Outcome</h2><div class="cuerpo"><ul class="hechos"><li>In production in Panama, with applications for customers, merchants and drivers.</li><li>123 integration tests on every code change.</li><li>More than 50 active users.</li></ul></div></section>
+<section class="texto"><h2>Technologies</h2><div class="cuerpo"><p>Node.js, Express, MariaDB, React, TypeScript, Capacitor</p></div></section>
+<section class="texto"><h2>Links</h2><div class="cuerpo"><div class="acciones"><a class="sigue" href="https://getpack.com.pa/">getpack.com.pa</a><a class="sigue" href="https://github.com/Clizco/getpack-case-study">Technical write-up on GitHub</a></div></div></section>
+<div class="cierre"><img class="firma" src="../../../img/firma.svg" alt="Clizco" width="754" height="261"><div><span class="suave">Next case</span><br><a href="../../../en/projects/koli/">Koli</a></div></div>
+</main>
+<footer class="pie"><div class="marco">
+  <ul><li><a href="https://github.com/Clizco">GitHub</a></li><li><a href="https://www.linkedin.com/in/abraham-gonzalez-dev">LinkedIn</a></li><li><a href="mailto:gonzalezad06@gmail.com">gonzalezad06@gmail.com</a></li></ul>
+  <span>© 2026 Abraham Gonzalez</span>
+</div></footer>
+</body>
+</html>

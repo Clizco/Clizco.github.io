@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piyo | Abraham Gonzalez</title>
+  <meta name="description" content="Take a photo of the invoice and the form fills itself in: vendor, date, taxes and total.">
+  <link rel="canonical" href="https://clizco.github.io/en/projects/piyo/">
+  <link rel="alternate" hreflang="es" href="https://clizco.github.io/proyectos/piyo/">
+  <link rel="alternate" hreflang="en" href="https://clizco.github.io/en/projects/piyo/">
+  <meta property="og:title" content="Piyo | Abraham Gonzalez">
+  <meta property="og:description" content="Take a photo of the invoice and the form fills itself in: vendor, date, taxes and total.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://clizco.github.io/en/projects/piyo/">
+  <meta property="og:image" content="https://clizco.github.io/img/vista-previa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f6f8">
+  <link rel="icon" href="../../../img/icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../../../css/sitio.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="cabecera"><div class="marco">
+  <a class="marca" href="../../../en/">Abraham Gonzalez</a>
+  <nav aria-label="Main"><a href="../../../en/#proyectos">Projects</a><a href="../../../en/#experiencia">Experience</a><a href="../../../blog/">Blog</a><a href="../../../en/#contacto">Contact</a></nav>
+  <a class="idioma" href="../../../proyectos/piyo/" hreflang="es" lang="es">Español</a>
+</div></header>
+<main id="contenido" class="marco">
+<header class="caso-cab">
+  <a class="volver" href="../../../en/#proyectos">← All projects</a>
+  <h1>Piyo: from a photo of an invoice to a reviewed record</h1>
+  <p class="entrada">Companies that pay expenses on behalf of their clients pile up receipts. Piyo turns them into tidy data in about two seconds per invoice.</p>
+  <dl class="datos"><div><dt>My role</dt><dd>End-to-end design and development</dd></div><div><dt>Period</dt><dd>2026</dd></div><div><dt>Scope</dt><dd>69 endpoints in 11 modules</dd></div><div><dt>AI</dt><dd>GPT-4o with images and PDF</dd></div></dl>
+</header>
+<div class="vista"><img src="../../../img/piyo-3-antes-despues.webp" alt="A paper invoice next to the form the AI filled in with its data" width="1600" height="938" fetchpriority="high"></div>
+<section class="texto"><h2>The problem</h2><div class="cuerpo"><p>Fuel, meals, materials: every receipt has to be copied by hand into a spreadsheet, and every copy is a chance to get it wrong.</p><p>In Panama you also have to read the vendor's tax ID correctly, tell the tax apart and not mistake the suggested tip for the total.</p></div></section>
+<section class="texto"><h2 class="ancho">How it's built</h2><div class="ancho esquema" style="--n:4"><div><h3>Invoice</h3><ul><li>Photo, even rotated or blurry</li><li>Electronic PDF</li><li>iPhone HEIC</li></ul></div><div><h3>Reading</h3><ul><li>GPT-4o returns structured data</li><li>Anything invalid is left empty</li></ul></div><div><h3>Checking</h3><ul><li>Subtotal + tax = total</li><li>Vendor looked up by tax ID</li></ul></div><div><h3>Person</h3><ul><li>Reviews the form</li><li>Corrects it if needed and saves</li></ul></div></div></section>
+<section class="texto"><h2>Decisions</h2><div class="cuerpo"><div class="decision"><h3>Code checks the sums</h3><p>An AI model can misread a digit, and some invoices are simply printed wrong. So every reading goes through fixed rules: subtotal plus tax has to equal the total, within two cents.</p><p>If it doesn't add up, the system asks the AI to re-read only the amounts. If it still doesn't, the invoice really is printed that way, and the form says so with the expected total.</p><figure><img src="../../../img/piyo-4-aviso-total.webp" alt="Warning when the printed total doesn't match the sum. Fictitious data." width="1440" height="900" loading="lazy"><figcaption>Warning when the printed total doesn't match the sum. Fictitious data.</figcaption></figure></div><div class="decision"><h3>Empty is better than made up</h3><p>Dates, amounts and IDs have to match a format. If something doesn't, the field stays blank for a person to complete.</p></div><div class="decision"><h3>Recognizing the vendor under another name</h3><p>The receipt shows the legal name while the company has it saved under its trade name. The search goes first by tax ID, then by exact name without accents or legal suffixes, and only then by similarity.</p></div><div class="decision"><h3>Each company sees only its own data</h3><p>Every query is limited to the active organization, and the server rejects any record that belongs to another one. Invoices are never left at a public address.</p></div></div></section>
+<div class="galeria"><img src="../../../img/piyo-1-panel.webp" alt="Piyo" width="1280" height="694" loading="lazy"><img src="../../../img/piyo-5-pdf.webp" alt="Piyo" width="1440" height="900" loading="lazy"></div>
+<section class="texto"><h2>Outcome</h2><div class="cuerpo"><ul class="hechos"><li>6 out of 6 test invoices read correctly, including a blurry photo and one with a misprinted total.</li><li>Between 1.5 and 3 seconds per invoice.</li><li>The amount rules have 12 unit tests of their own.</li></ul></div></section>
+<section class="texto"><h2>Technologies</h2><div class="cuerpo"><p>Node.js, Express, MySQL, React, TypeScript, GPT-4o</p></div></section>
+<section class="texto"><h2>Links</h2><div class="cuerpo"><div class="acciones"><a class="sigue" href="https://github.com/Clizco/piyo-case-study">Technical write-up on GitHub</a></div></div></section>
+<div class="cierre"><img class="firma" src="../../../img/firma.svg" alt="Clizco" width="754" height="261"><div><span class="suave">Next case</span><br><a href="../../../en/projects/audit-trail/">Audit trail</a></div></div>
+</main>
+<footer class="pie"><div class="marco">
+  <ul><li><a href="https://github.com/Clizco">GitHub</a></li><li><a href="https://www.linkedin.com/in/abraham-gonzalez-dev">LinkedIn</a></li><li><a href="mailto:gonzalezad06@gmail.com">gonzalezad06@gmail.com</a></li></ul>
+  <span>© 2026 Abraham Gonzalez</span>
+</div></footer>
+</body>
+</html>
