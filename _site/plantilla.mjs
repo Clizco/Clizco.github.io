@@ -21,7 +21,7 @@ ${alternas.map((a) => `  <link rel="alternate" hreflang="${a.lang}" href="${a.ur
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#111418">
+  <meta name="theme-color" content="#f5f6f8">
   <link rel="icon" href="${raiz}img/icono.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
