@@ -11,7 +11,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const postsDir = path.join(here, "posts");
 const blogDir = path.join(here, "..", "blog");
 const SITE = "https://clizco.github.io/blog/";
-const LABEL = { es: "Leer en español →", en: "Read in English →" };
+const LABEL = { es: "Leer en español", en: "Read in English" };
 
 const written = [];
 for (const pair of articles) {
@@ -20,9 +20,9 @@ for (const pair of articles) {
     const other = pair.find((p) => p !== post);
     let body = marked.parse(fs.readFileSync(path.join(postsDir, post.md), "utf8").replace(/^---[\s\S]*?---\s*/, ""));
     // Wide comparison tables scroll horizontally on phones instead of overflowing the page.
-    body = body.replace(/<table>/g, '<div class="table-scroll"><table>').replace(/<\/table>/g, "</table></div>");
+    body = body.replace(/<table>/g, '<div class="tabla" tabindex="0"><table>').replace(/<\/table>/g, "</table></div>");
     // A paragraph starting with 👉 (the article's call to action) gets the highlighted box.
-    body = body.replace(/<p>👉([\s\S]*?)<\/p>/, '<div class="cta"><p style="margin:0">👉$1</p></div>');
+    body = body.replace(/<p>👉([\s\S]*?)<\/p>/, '<div class="llamada"><p>$1</p></div>');
     // Links between blog articles stay relative, so they also work in local previews.
     body = body.replaceAll(`href="${SITE}`, 'href="../');
 
@@ -30,15 +30,15 @@ for (const pair of articles) {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(
       path.join(dir, "index.html"),
-      head({ title: `${post.title} · Clizco`, description: post.description, url: `${SITE}${post.slug}/`, root: "../../", lang: post.lang, alternates }) +
-        `<main class="wrap">
-  <header class="post-head">
-    <div class="kicker">${post.kicker}</div>
-    <h1 class="page-title">${post.title}</h1>
-    <div class="meta">Abraham Gonzalez · ${post.date} · ${post.readTime}</div>
-    <a class="other-lang" href="../${other.slug}/" hreflang="${other.lang}" lang="${other.lang}">${LABEL[other.lang]}</a>
+      head({ title: `${post.title} | Abraham Gonzalez`, description: post.description, url: `${SITE}${post.slug}/`, root: "../../", lang: post.lang, alternates, otro: `../${other.slug}/` }) +
+        `<main id="contenido" class="lectura">
+  <header class="post-cab">
+    <p class="suave">${post.kicker.replace("Blog · ", "")}</p>
+    <h1>${post.title}</h1>
+    <p class="suave">Abraham Gonzalez, ${post.date}. ${post.readTime}</p>
+    <a class="otro" href="../${other.slug}/" hreflang="${other.lang}" lang="${other.lang}">${LABEL[other.lang]}</a>
   </header>
-  <article class="article">
+  <article class="articulo">
 ${body}
   </article>
 </main>
@@ -49,23 +49,26 @@ ${body}
   }
 }
 
-const card = (p) => `  <a class="post-card" href="${p.slug}/" hreflang="${p.lang}" lang="${p.lang}">
-    <div class="meta">${p.date}<span class="lang-badge">${p.lang.toUpperCase()}</span></div>
-    <h2>${p.title}</h2>
-    <p>${p.description}</p>
-    <div class="tags">${p.tags.map((t) => `<span class="tag">#${t}</span>`).join("")}</div>
-  </a>`;
+// Una entrada por artículo, con los dos idiomas.
+const entry = (pair) => {
+  const es = pair.find((p) => p.lang === "es"), en = pair.find((p) => p.lang === "en");
+  return `  <article class="entrada-blog">
+    <p class="suave">${es.date}, ${es.readTime}</p>
+    <h2><a href="${es.slug}/">${es.title}</a></h2>
+    <p>${es.description}</p>
+    <p><a href="${en.slug}/" hreflang="en" lang="en">Read in English: ${en.title}</a></p>
+  </article>`;
+};
 
 fs.writeFileSync(
   path.join(blogDir, "index.html"),
-  head({ title: "Blog · Clizco", description: "Artículos de Abraham Gonzalez (Clizco) sobre desarrollo full stack, Java, Spring Boot, Node.js e IA.", url: SITE, root: "../" }) +
-    `<main class="wrap">
-  <header class="post-head">
-    <div class="kicker">Blog</div>
-    <h1 class="page-title">Artículos</h1>
-    <div class="meta">Lo que aprendo construyendo software en producción · Articles in Spanish and English.</div>
+  head({ title: "Blog | Abraham Gonzalez", description: "Artículos de Abraham Gonzalez (Clizco) sobre desarrollo full stack, Java, Spring Boot, Node.js e IA.", url: SITE, root: "../", otro: "../en/" }) +
+    `<main id="contenido" class="lectura">
+  <header class="post-cab">
+    <h1>Blog</h1>
+    <p class="suave">Lo que aprendo construyendo software en producción. Cada artículo está en español y en inglés.</p>
   </header>
-${articles.flat().map(card).join("\n")}
+${articles.map(entry).join("\n")}
 </main>
 ` +
     foot("../"),
