@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Clizco · Abraham Gonzalez — Full Stack Developer</title>
-  <meta name="description" content="Clizco, Full Stack Developer en España. Construyo plataformas web, APIs, apps y soluciones con IA que funcionan en producción." />
-  <meta property="og:title" content="Clizco · Abraham Gonzalez — Full Stack Developer" />
-  <meta property="og:description" content="Plataformas web, APIs, apps y soluciones con IA que funcionan en producción." />
+  <title>Abraham Gonzalez — Full Stack Developer · Java, Spring Boot, Node.js y React</title>
+  <meta name="description" content="Abraham Gonzalez (Clizco), Full Stack Developer en Santander, España. Java, Spring Boot, Node.js, React y TypeScript. Experiencia, proyectos y CV." />
+  <meta property="og:title" content="Abraham Gonzalez — Full Stack Developer" />
+  <meta property="og:description" content="Java, Spring Boot, Node.js, React y TypeScript. Experiencia, proyectos y CV." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://clizco.github.io/" />
   <meta property="og:image" content="https://clizco.github.io/img/vista-previa.png" />
@@ -72,8 +72,8 @@
     .nav.open .burger span { background: transparent; }
     .nav.open .burger span::before { transform: translateY(6px) rotate(45deg); }
     .nav.open .burger span::after { transform: translateY(-6px) rotate(-45deg); }
-    /* barra de progreso de scroll en forma de celdas de escudo */
-    .shield-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--shield); transform-origin: left; transform: scaleX(0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 42px, transparent 42px 46px); mask: repeating-linear-gradient(90deg, #000 0 42px, transparent 42px 46px); }
+    /* barra de progreso de lectura */
+    .progreso { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--red-hi); transform: scaleX(0); transform-origin: left; }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 26px; font-family: var(--hud); font-weight: 700; font-size: .92rem; letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); transition: background .15s, color .15s, transform .15s; }
     .btn:hover { transform: translateY(-2px); }
@@ -95,26 +95,25 @@
     /* ---------- HERO ---------- */
     .hero { position: relative; padding: 82px 0 76px; overflow: hidden; isolation: isolate; }
     .hero::before { content: ""; position: absolute; z-index: -2; top: -20%; right: -8%; width: 58%; height: 150%; background: linear-gradient(160deg, var(--red) 0%, #7a120e 45%, transparent 85%); transform: skewX(-14deg); opacity: .52; }
-    .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 1px, transparent 1px 4px); pointer-events: none; }
     .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 52px; align-items: center; }
     .status { display: inline-flex; max-width: 100%; align-items: center; gap: 10px; font-family: var(--hud); font-weight: 600; font-size: .8rem; letter-spacing: .8px; text-transform: uppercase; background: var(--card-2); padding: 7px 18px 7px 14px; margin-bottom: 22px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
     .pulse { width: 9px; height: 9px; background: var(--green); transform: rotate(45deg); animation: pulse 1.6s infinite; }
     @keyframes pulse { 50% { opacity: .35; } }
     h1 { font-family: var(--display); font-style: italic; font-weight: 800; font-size: clamp(3.3rem, 8.4vw, 6.6rem); line-height: .88; letter-spacing: -.5px; text-transform: uppercase; }
     h1 .hl { color: var(--red-hi); display: block; }
-    .hero-sub { color: #cfced2; font-size: 1.14rem; margin: 24px 0 30px; max-width: 540px; }
+    .rol { font-family: var(--hud); font-weight: 600; font-size: 1.12rem; margin-top: 20px; }
+    .hero-sub { color: #cfced2; font-size: 1.14rem; margin: 12px 0 28px; max-width: 540px; }
     .hero-sub strong { color: var(--text); font-weight: 600; }
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .op { background: rgba(16,16,19,.94); border: 1px solid var(--line); --k: 22px; }
-    .op-top { display: block; padding: 24px 24px 18px; }
-    .op-label { font-family: var(--hud); font-size: .72rem; letter-spacing: 1.2px; color: var(--red-hi); font-weight: 700; text-transform: uppercase; }
-    .op-name { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 2.3rem; line-height: 1; text-transform: uppercase; margin: 2px 0 4px; }
-    .op-class { color: var(--muted); font-size: .93rem; }
-    .op-real { font-family: var(--hud); font-weight: 700; font-size: .84rem; letter-spacing: .6px; margin-bottom: 4px; }
-    .op-firma { border-top: 1px solid var(--line); padding: 14px 24px 16px; display: flex; justify-content: center; }
+    .ficha { display: grid; }
+    .ficha > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 12px 24px; align-items: baseline; border-top: 1px solid var(--line); }
+    .ficha dt { font-family: var(--hud); font-size: .7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+    .ficha dd { font-size: .97rem; }
+    .op-firma { padding: 22px 24px 18px; display: flex; justify-content: center; }
     .op-firma .firma { width: min(270px, 100%); }
-    .quick-socials { display: flex; justify-content: center; gap: 8px; padding: 0 24px 18px; }
+    .quick-socials { display: flex; justify-content: center; gap: 8px; padding: 16px 24px 18px; border-top: 1px solid var(--line); }
     .quick-social { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; color: var(--muted); border: 1px solid var(--line); font-family: var(--hud); font-size: .68rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; transition: color .15s, border-color .15s, background .15s; }
     .quick-social:hover { color: var(--text); border-color: var(--shield); background: var(--card-2); }
     .quick-social svg, .social-link svg { width: 15px; height: 15px; fill: currentColor; }
@@ -137,25 +136,10 @@
     .op-foto img { display: block; width: 100%; height: auto; }
     .op-foto figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 34px 18px 12px; background: linear-gradient(transparent, rgba(8,8,10,.9)); font-family: var(--hud); font-size: .7rem; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: #dddcdf; }
     .op-foto figcaption b { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.5rem; letter-spacing: 0; color: var(--text); line-height: 1; }
-    .bars { padding: 0 24px 18px; display: grid; gap: 5px; }
-    .bar-shield { height: 9px; background: var(--shield); -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(25% - 3px), transparent calc(25% - 3px) 25%); mask: repeating-linear-gradient(90deg, #000 0 calc(25% - 3px), transparent calc(25% - 3px) 25%); transform: skewX(-20deg); animation: fill 1.2s ease-out both; transform-origin: left; }
-    .bar-health { height: 5px; background: var(--text); transform: skewX(-20deg); }
-    @keyframes fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-    .abilities { display: grid; border-top: 1px solid var(--line); }
-    .ability { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 11px 24px; align-items: baseline; font-size: .93rem; }
-    .ability + .ability { border-top: 1px solid var(--line); }
-    .ability b { font-family: var(--hud); font-size: .7rem; letter-spacing: 1px; text-transform: uppercase; color: var(--c); }
-    .ability span { color: #dddcdf; }
-
-    .feed { margin-top: 14px; display: grid; gap: 5px; min-height: 124px; align-content: start; font-family: var(--hud); font-size: .82rem; font-weight: 600; }
-    .feed div { justify-self: end; background: rgba(0,0,0,.72); padding: 4px 16px 4px 12px; clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%); animation: feedin .3s ease-out; max-width: 100%; }
-    .feed i { font-style: normal; color: var(--red-hi); }
-    .feed em { font-style: normal; color: var(--legendary); }
     @keyframes feedin { from { opacity: 0; transform: translateX(16px); } }
     @media (max-width: 960px) { .hero .wrap { grid-template-columns: 1fr; gap: 40px; } .hero { padding-top: 48px; } .hero::before { width: 90%; opacity: .5; } }
     @media (max-width: 420px) {
-      .op-top { padding: 20px 16px 16px; }
-      .ability { grid-template-columns: 78px minmax(0, 1fr); padding-inline: 16px; }
+      .ficha > div { grid-template-columns: 92px minmax(0, 1fr); padding-inline: 16px; }
       .op-firma { padding-inline: 16px; }
       .quick-socials { padding-inline: 16px; }
     }
@@ -175,40 +159,28 @@
     }
 
     /* ---------- SECCIONES ---------- */
-    section { padding: 108px 0; }
+    section { padding: 84px 0; }
     .kicker { font-family: var(--hud); font-weight: 700; font-size: .8rem; color: var(--red-hi); letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 8px; }
-    .kicker::before { content: "/// "; }
     h2 { font-family: var(--display); font-style: italic; font-weight: 800; font-size: clamp(2.7rem, 6vw, 4.4rem); line-height: .95; text-transform: uppercase; }
-    .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 52px; }
+    .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 38px; }
     .head > div, .head h2, .head p { min-width: 0; overflow-wrap: anywhere; }
     .head p { color: var(--muted); font-size: 1.08rem; max-width: 470px; }
 
-    /* ---------- CARGAS ---------- */
-    .loadout-sec { background: #0e0e12; border-block: 1px solid var(--line); }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
-    .tab { font-family: var(--hud); font-weight: 700; font-size: .84rem; letter-spacing: .6px; text-transform: uppercase; padding: 10px 22px; background: var(--card); color: var(--muted); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); transition: background .15s, color .15s; }
-    .tab small { color: inherit; opacity: .65; margin-right: 6px; font-size: .72rem; }
-    .tab:hover { color: var(--text); background: var(--card-2); }
-    .tab[aria-selected="true"] { background: var(--card-2); color: #fff; border: 1px solid var(--red-hi); }
-    .slots { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
-    .slot { --k: 18px; min-width: 0; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 20%, var(--card)) 0%, var(--card) 62%); padding: 20px 24px 22px; position: relative; display: grid; align-content: space-between; gap: 8px; min-height: 216px; animation: feedin .3s ease-out; }
-    .slot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--c); }
-    .slot-label { min-width: 0; display: flex; justify-content: space-between; gap: 10px; font-family: var(--hud); font-size: .72rem; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); }
-    .slot-label > * { min-width: 0; overflow-wrap: anywhere; }
-    .slot-label b { color: var(--c); }
-    .slot svg { min-width: 0; max-width: 100%; width: min(100%, 300px); height: auto; justify-self: center; fill: var(--c); filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--c) 40%, transparent)); }
-    .slot h3 { min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 2.1rem; line-height: 1; text-transform: uppercase; }
-    .attach { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
-    .att { background: var(--card); --k: 10px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: .95rem; line-height: 1.2; }
-    .att i { flex: none; width: 24px; height: 27px; background: var(--c, var(--rare)); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-    .tested { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; font-family: var(--hud); font-size: .78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
-    .tested button { font-family: var(--hud); font-weight: 700; font-size: .8rem; padding: 5px 14px; background: var(--card-2); color: var(--text); clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); text-transform: uppercase; }
-    .tested button:hover { background: var(--legendary); color: #111; }
-    .inventory { margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-    .inventory h4 { font-family: var(--hud); font-size: .72rem; letter-spacing: 1.1px; text-transform: uppercase; color: var(--c); margin-bottom: 8px; }
-    .inventory p { color: #cfced2; font-size: .94rem; }
-    @media (max-width: 860px) { .slots { grid-template-columns: 1fr; } .attach { grid-template-columns: 1fr 1fr; } .inventory { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 460px) { .attach { grid-template-columns: 1fr; } .inventory { grid-template-columns: 1fr; } }
+    /* ---------- EXPERIENCIA ---------- */
+    .exp-sec { padding-bottom: 60px; }
+    .puesto { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; padding: 24px 0; border-top: 1px solid var(--line); }
+    .puesto time { font-family: var(--hud); font-weight: 600; font-size: .9rem; color: var(--muted); padding-top: 4px; }
+    .puesto h3 { font-size: 1.24rem; font-weight: 600; line-height: 1.3; }
+    .puesto h3 span { color: var(--red-hi); }
+    .puesto ul { display: grid; gap: 6px; margin-top: 10px; max-width: 820px; color: #cfced2; }
+    .puesto li { display: grid; grid-template-columns: 14px 1fr; gap: 8px; }
+    .puesto li::before { content: ""; width: 6px; height: 2px; margin-top: 13px; background: var(--red-hi); }
+    .estudios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .estudios > div { background: var(--bg-2); padding: 20px 22px; }
+    .estudios small { display: block; font-family: var(--hud); font-size: .7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+    .estudios b { display: block; font-weight: 600; margin: 4px 0 2px; }
+    .estudios span { color: #bdbcc2; font-size: .95rem; }
+    @media (max-width: 800px) { .puesto { grid-template-columns: 1fr; gap: 4px; } .estudios { grid-template-columns: 1fr; } }
 
     /* ---------- PROYECTOS ---------- */
     .featured { display: grid; gap: 30px; }
@@ -235,8 +207,7 @@
     .app b { display: block; font-family: var(--hud); font-size: .78rem; letter-spacing: .3px; text-transform: uppercase; color: var(--c); }
     .app span { display: block; color: #c3c2c8; font-size: .86rem; line-height: 1.32; margin-top: 2px; }
     @media (max-width: 460px) { .apps { grid-template-columns: 1fr; } }
-    .rarity { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; align-self: flex-start; justify-self: start; font-family: var(--hud); font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
-    .rarity b { background: color-mix(in srgb, var(--c) 18%, var(--card-2)); color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); padding: 3px 10px; clip-path: none; }
+    .estado { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; align-self: flex-start; justify-self: start; font-family: var(--hud); font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
     .tags { display: flex; flex-wrap: wrap; gap: 5px; }
     .tag { font-family: var(--mono); font-size: .72rem; color: #c3c2c8; background: var(--bg); padding: 3px 8px; }
     .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
@@ -244,13 +215,11 @@
     .link:hover { background: var(--c, var(--shield)); color: #0b0b0d; }
     .link.solid { background: var(--text); color: var(--bg); }
     .link.solid:hover { background: var(--c, var(--shield)); }
-    .more-head { margin: 92px 0 28px; display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+    .more-head { margin: 60px 0 22px; display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
     .more-head h3 { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 2.4rem; line-height: 1; text-transform: uppercase; }
-    .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
-    .grid .card { grid-column: span 3; }
-    .grid .card:nth-child(n+3):nth-child(-n+5) { grid-column: span 2; }
-    @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } .grid .card, .grid .card:nth-child(n+3):nth-child(-n+5) { grid-column: span 1; } .grid .card:first-child { grid-column: span 2; } }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .grid .card:first-child { grid-column: span 1; } }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
     .card { --k: 18px; min-width: 0; text-align: left; background: var(--card); display: flex; flex-direction: column; position: relative; transition: transform .2s, background .2s; animation: feedin .35s both; }
     .card:hover { transform: translateY(-5px); background: var(--card-2); }
     .card-visual { aspect-ratio: 16/10.5; display: grid; place-items: center; padding: 18px; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 20%, var(--card-2)), var(--card-2) 66%); overflow: hidden; position: relative; }
@@ -277,8 +246,8 @@
     .float { animation: float 7s ease-in-out infinite; }
     @keyframes float { 50% { transform: translateY(-8px); } }
 
-    /* ---------- HABILIDADES ---------- */
-    .perfil-sec { padding-bottom: 40px; }
+    /* ---------- QUÉ HAGO ---------- */
+    .hago-sec { background: #0e0e12; border-block: 1px solid var(--line); }
     .perfil { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .perfil-c { --k: 16px; background: var(--card); padding: 26px; display: flex; flex-direction: column; gap: 10px; }
     .perfil-c .num { font-family: var(--hud); font-weight: 700; font-size: .78rem; color: var(--red-hi); letter-spacing: 1px; }
@@ -286,115 +255,32 @@
     .perfil-c p { color: #cfced2; flex: 1; }
     .prueba { border-top: 1px solid var(--line); padding-top: 12px; font-size: .94rem; color: var(--muted); }
     .prueba b { display: block; font-family: var(--hud); font-size: .68rem; letter-spacing: 1.1px; text-transform: uppercase; color: var(--legendary); margin-bottom: 2px; }
-    .perfil-datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 14px; background: var(--line); border: 1px solid var(--line); }
-    .perfil-datos > div { background: var(--bg-2); padding: 14px 18px; }
-    .perfil-datos small { display: block; font-family: var(--hud); font-size: .68rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
-    .perfil-datos b { font-weight: 600; }
-    @media (max-width: 900px) { .perfil { grid-template-columns: 1fr; } .perfil-datos { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 480px) { .perfil-datos { grid-template-columns: 1fr; } }
+    .stack { margin-top: 34px; }
+    .stack > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; padding: 13px 0; border-top: 1px solid var(--line); }
+    .stack dt { font-family: var(--hud); font-weight: 700; font-size: .88rem; color: var(--muted); }
+    .stack dd { color: var(--text); }
+    @media (max-width: 900px) { .perfil { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .stack > div { grid-template-columns: 1fr; gap: 2px; } }
 
-    .ia-sec { background: #0e0e12; border-block: 1px solid var(--line); }
-    .ia-casos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .ia-caso { --k: 18px; min-width: 0; background: var(--card); display: flex; flex-direction: column; }
-    .ia-visual { position: relative; min-width: 0; aspect-ratio: 16/8.6; display: grid; place-items: center; padding: 18px; overflow: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--red) 16%, var(--card-2)), var(--card-2) 68%); }
-    .ia-visual .mk { zoom: .82; }
-    .ia-texto { padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; flex: 1; }
-    .ia-tag { font-family: var(--hud); font-size: .7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--legendary); }
-    .ia-texto h3 { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.9rem; line-height: 1.02; text-transform: uppercase; }
-    .ia-par small { display: block; font-family: var(--hud); font-size: .68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 1px; }
-    .ia-par p { color: #bdbcc2; font-size: .98rem; }
-    .ia-par.con small { color: var(--red-hi); }
-    .ia-par.con p { color: var(--text); }
-    .ia-caso .card-cta { background: none; border: 0; padding: 0; cursor: pointer; color: var(--red-hi); margin-top: auto; padding-top: 6px; }
-    .ia-mk { display: grid; grid-template-columns: 1fr auto 1.1fr; gap: 12px; align-items: center; }
-    .ia-papel { background: #f3f2ee; color: #1b1b20; padding: 14px; display: grid; gap: 5px; transform: rotate(-2deg); font-size: 11px; }
-    .ia-papel b { font-size: 12px; }
-    .ia-papel i { display: block; height: 4px; background: #c9c8c4; }
-    .ia-prod-foto { background: #f3f2ee; color: #55545a; padding: 12px 12px 8px; display: grid; gap: 6px; justify-items: center; transform: rotate(-2deg); font-size: 11px; }
-    .ia-prod-foto svg { width: 78px; height: 88px; display: block; }
-    .ia-flecha { font-size: 22px; color: var(--red-hi); }
-    .ia-json { min-width: 0; background: #0d0d10; border: 1px solid var(--line); padding: 10px 12px; display: grid; gap: 5px; font-family: var(--mono); font-size: 11px; color: var(--green); }
-    .ia-json small { display: block; color: var(--muted); font-size: 9px; }
-    .ia-chat { display: grid; gap: 7px; max-width: 340px; font-size: 12px; }
-    .ia-chat .yo { justify-self: end; background: var(--red); color: #fff; padding: 8px 12px; border-radius: 12px 12px 2px 12px; }
-    .ia-chat .bot { justify-self: start; background: #2a2a32; padding: 8px 12px; border-radius: 12px 12px 12px 2px; }
-    .ia-chat .prod { display: grid; grid-template-columns: 42px 1fr; gap: 10px; align-items: center; background: #15151a; border: 1px solid var(--line); padding: 8px; }
-    .ia-chat .foto { height: 42px; background: linear-gradient(135deg, #ffb81c, #e02a22); }
-    .ia-chat .prod small { display: block; color: var(--green); font-size: 11px; }
-    .ia-reglas-t, .svc-todo { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.7rem; text-transform: uppercase; margin: 36px 0 12px; }
-    .ia-reglas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .ia-reglas > div { --k: 10px; background: var(--card); padding: 14px 18px; }
-    .ia-reglas b { display: block; font-family: var(--hud); font-size: .86rem; font-weight: 700; }
-    .ia-reglas span { color: var(--muted); font-size: .95rem; }
-    .ia-cta { --k: 18px; margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 26px 30px; background: linear-gradient(120deg, color-mix(in srgb, var(--red) 42%, var(--card)), var(--card) 72%); }
-    .ia-cta h3 { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 2.1rem; line-height: 1.02; text-transform: uppercase; }
-    .ia-cta p { color: #dddcdf; max-width: 620px; }
-    @media (max-width: 860px) { .ia-casos, .ia-reglas { grid-template-columns: 1fr; } }
-    @media (max-width: 420px) { .ia-visual .mk { zoom: .9; } .ia-visual { aspect-ratio: 16/11.5; padding-inline: 12px; } .ia-mk { gap: 8px; } }
-
-    .puertas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-    .puerta { --k: 18px; min-width: 0; background: var(--card); padding: 28px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-    .puerta .btn { max-width: 100%; white-space: normal; text-align: center; }
-    .puerta small { font-family: var(--hud); font-size: .72rem; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--red-hi); }
-    .puerta h3 { max-width: 100%; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 2.3rem; line-height: 1; text-transform: uppercase; overflow-wrap: anywhere; }
-    .puerta p { color: #cfced2; }
-    .puerta ul { list-style: none; display: grid; gap: 4px; margin-bottom: 8px; flex: 1; align-content: start; color: #dddcdf; font-size: .96rem; }
-    .puerta li::before { content: "» "; color: var(--red-hi); }
-    @media (max-width: 760px) { .puertas { grid-template-columns: 1fr; } }
-    .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .service { --k: 16px; min-width: 0; background: var(--card); padding: 30px 28px 32px; display: flex; flex-direction: column; gap: 10px; transition: background .2s; }
-    .service:hover { background: var(--card-2); }
-    .service .num { display: flex; align-items: center; gap: 10px; font-family: var(--hud); font-weight: 700; font-size: .72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--c); }
-    .service .num kbd { font-family: var(--hud); font-size: .86rem; width: 28px; height: 28px; display: grid; place-items: center; color: #0b0b0d; background: var(--c); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-    .service h3 { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.85rem; line-height: 1.02; text-transform: uppercase; }
-    .service p { color: #bdbcc2; font-size: .96rem; }
-    .service ul { display: grid; gap: 4px; margin-top: 4px; font-size: .92rem; }
-    .service li { display: flex; gap: 8px; } .service li::before { content: "+"; color: var(--c); font-weight: 700; }
-    @media (max-width: 960px) { .services { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 640px) { .services { grid-template-columns: 1fr; } }
-
-    /* ---------- OPERADOR ---------- */
+    /* ---------- SOBRE MÍ ---------- */
     .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 52px; align-items: start; }
     .about-text p { color: #cfced2; font-size: 1.08rem; margin-top: 16px; }
     .about-text p strong { color: var(--text); font-weight: 600; }
-    .facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
-    .fact { --k: 10px; min-width: 0; background: var(--card); padding: 14px 18px; }
-    .fact:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .fact small { display: block; font-family: var(--hud); color: var(--muted); font-size: .7rem; letter-spacing: 1px; text-transform: uppercase; }
-    .fact b { font-weight: 600; }
     @media (max-width: 900px) { .about { grid-template-columns: 1fr; gap: 34px; } }
 
-    /* ---------- FASES ---------- */
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; }
-    .step { padding: 22px 26px 24px 0; border-top: 3px solid var(--line); position: relative; }
-    .step::before { content: ""; position: absolute; top: -3px; left: 0; width: 42%; height: 3px; background: var(--red-hi); }
-    .step b { font-family: var(--hud); color: var(--red-hi); font-size: .74rem; letter-spacing: 1.1px; text-transform: uppercase; }
-    .step h3 { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 1.9rem; line-height: 1.05; margin: 4px 0 6px; text-transform: uppercase; }
-    .step p { color: #bdbcc2; font-size: .95rem; }
-    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
-
-    /* ---------- ESCUADRÓN ---------- */
+    /* ---------- CONTACTO ---------- */
     .contact { --k: 30px; position: relative; padding: clamp(36px, 6vw, 68px) clamp(22px, 5vw, 60px); background: linear-gradient(120deg, #48100e, var(--card) 62%); }
     .contact h2 { max-width: 760px; font-size: clamp(2.9rem, 7vw, 5.2rem); }
     .contact .kicker { color: #ffd2cd; }
     .contact > p { color: #e4e3e6; font-size: 1.12rem; max-width: 560px; margin: 16px 0 26px; }
-    .squad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 26px; max-width: 760px; }
-    .squad > div { --k: 12px; background: rgba(0,0,0,.5); padding: 14px 16px; }
-    .squad small { display: block; font-family: var(--hud); font-size: .68rem; letter-spacing: 1px; text-transform: uppercase; color: var(--green); }
-    .squad b { font-family: var(--display); font-style: italic; font-size: 1.55rem; font-weight: 800; text-transform: uppercase; line-height: 1.1; }
-    .squad .open small { color: var(--legendary); animation: pulse 1.6s infinite; }
     .contact-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .contact-actions .btn { white-space: normal; text-align: center; }
     .copy { position: relative; overflow: visible; }
     .copy.done { background: var(--green); color: #0b0b0d; }
     .socials { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.14); }
     .social-link { display: inline-flex; align-items: center; gap: 8px; }
-    @media (max-width: 560px) { .squad { grid-template-columns: 1fr; } }
-
     footer { padding: 30px 0 42px; color: var(--muted); font-size: .88rem; }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
-    footer .mono { font-size: .78rem; }
 
     /* ---------- MODAL ---------- */
     dialog { margin: auto; width: min(760px, 100% - 24px); max-height: calc(100dvh - 32px); border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 0; overflow: auto; }
@@ -405,7 +291,6 @@
     .card-visual img { object-position: left top; }
     .card-visual img { inset: 18px 18px 0; width: calc(100% - 36px); height: calc(100% - 18px); border: 1px solid var(--line); border-bottom: 0; filter: brightness(.8); transition: filter .2s; }
     .card:hover .card-visual img { filter: none; }
-    .grid .card:nth-child(-n+2) .card-visual, .grid .card:nth-child(n+6) .card-visual { aspect-ratio: 16/8.6; }
     .feat-visual { position: relative; }
     .feat-visual img { display: block; width: 100%; height: auto; border: 1px solid #34343e; box-shadow: 0 30px 60px -24px rgba(0,0,0,.95); transition: transform .3s; }
     .feat-visual:has(.shots) { align-content: center; gap: 16px; }
@@ -434,7 +319,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .float, .pulse, .card, .feed div, .slot, .bar-shield, .squad .open small { animation: none; }
+      .float, .pulse, .card { animation: none; }
     }
   </style>
 </head>
@@ -444,10 +329,9 @@
   <div class="wrap">
     <a href="#top" class="brand" aria-label="Inicio"><span id="brandName"></span></a>
     <div class="menu" id="menu">
-      <a href="#perfil" data-t="nav.profile"></a>
+      <a href="#experiencia" data-t="nav.exp"></a>
       <a href="#proyectos" data-t="nav.projects"></a>
-      <a href="#ia" data-t="nav.ai"></a>
-      <a href="#servicios" data-t="nav.services"></a>
+      <a href="#que-hago" data-t="nav.skills"></a>
       <a href="#sobre-mi" data-t="nav.about"></a>
       <a href="blog/" data-t="nav.blog"></a>
     </div>
@@ -458,53 +342,44 @@
     <a href="#contacto" class="btn btn-primary btn-sm nav-cta" data-t="nav.cta"></a>
     <button class="burger" id="burger" aria-label="Menú" aria-expanded="false" aria-controls="menu"><span></span></button>
   </div>
-  <div class="shield-bar" id="shieldBar"></div>
+  <div class="progreso" id="progreso"></div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
     <div>
       <div class="status"><span class="pulse"></span><span data-t="hero.status"></span></div>
-      <h1><span data-t="hero.title1"></span> <span class="hl" data-t="hero.title2"></span></h1>
-      <p class="hero-sub" data-t-html="hero.sub"></p>
+      <h1 id="nombre"></h1>
+      <p class="rol" data-t="hero.role"></p>
+      <p class="hero-sub" data-t="hero.sub"></p>
       <div class="hero-actions">
         <a href="#contacto" class="btn btn-primary" data-t="hero.cta1"></a>
-        <a href="#proyectos" class="btn btn-ghost" data-t="hero.cta2"></a>
+        <a class="btn btn-ghost" id="heroCv" download data-t="contact.cv"></a>
       </div>
     </div>
     <div>
       <div class="op cut">
-        <div class="op-top">
-          <div>
-            <div class="op-label" data-t="op.label"></div>
-            <div class="op-name">Clizco</div>
-            <div class="op-real">Abraham Gonzalez</div>
-            <div class="op-class" data-t="op.class"></div>
-          </div>
-        </div>
-        <div class="bars" aria-hidden="true"><div class="bar-shield"></div><div class="bar-health"></div></div>
-        <div class="abilities" id="abilities"></div>
         <div class="op-firma"><div class="firma reveal" data-firma></div></div>
+        <dl class="ficha" id="ficha"></dl>
         <div class="quick-socials" id="quickSocials"></div>
       </div>
-      <div class="feed" id="feed" aria-hidden="true"></div>
     </div>
   </div>
 </header>
 
 <div class="proof"><div class="wrap" id="proof"></div></div>
 
-<section id="perfil" class="perfil-sec">
+<section id="experiencia" class="exp-sec">
   <div class="wrap">
     <div class="head reveal">
       <div>
-        <div class="kicker" data-t="profile.kicker"></div>
-        <h2 data-t="profile.title"></h2>
+        <div class="kicker" data-t="exp.kicker"></div>
+        <h2 data-t="exp.title"></h2>
       </div>
-      <p data-t="profile.sub"></p>
+      <a class="btn btn-ghost" id="expCv" download data-t="contact.cv"></a>
     </div>
-    <div class="perfil" id="perfilCards"></div>
-    <div class="perfil-datos reveal" id="perfilDatos"></div>
+    <div id="puestos"></div>
+    <div class="estudios reveal" id="estudios"></div>
   </div>
 </section>
 
@@ -525,52 +400,16 @@
   </div>
 </section>
 
-<section id="ia" class="ia-sec">
+<section id="que-hago" class="hago-sec">
   <div class="wrap">
     <div class="head reveal">
       <div>
-        <div class="kicker" data-t="ai.kicker"></div>
-        <h2 data-t="ai.title"></h2>
+        <div class="kicker" data-t="do.kicker"></div>
+        <h2 data-t="do.title"></h2>
       </div>
-      <p data-t="ai.sub"></p>
     </div>
-    <div class="ia-casos" id="iaCasos"></div>
-    <h3 class="ia-reglas-t reveal" data-t="ai.rules"></h3>
-    <div class="ia-reglas reveal" id="iaReglas"></div>
-    <div class="ia-cta cut reveal">
-      <div><h3 data-t="ai.cta.title"></h3><p data-t="ai.cta.sub"></p></div>
-      <a class="btn btn-primary" id="iaCtaBtn" data-t="ai.cta.btn"></a>
-    </div>
-  </div>
-</section>
-
-<section id="servicios">
-  <div class="wrap">
-    <div class="head reveal">
-      <div>
-        <div class="kicker" data-t="svc.kicker"></div>
-        <h2 data-t="svc.title"></h2>
-      </div>
-      <p data-t="svc.sub"></p>
-    </div>
-    <div class="puertas" id="puertas"></div>
-    <h3 class="svc-todo reveal" data-t="svc.all"></h3>
-    <div class="services" id="services"></div>
-  </div>
-</section>
-
-<section id="cargas" class="loadout-sec">
-  <div class="wrap">
-    <div class="head reveal">
-      <div>
-        <div class="kicker" data-t="load.kicker"></div>
-        <h2 data-t="load.title"></h2>
-      </div>
-      <p data-t="load.sub"></p>
-    </div>
-    <div class="tabs" id="tabs" role="tablist" aria-label="Cargas"></div>
-    <div id="loadout" role="tabpanel"></div>
-    <div class="inventory" id="inventory"></div>
+    <div class="perfil" id="hago"></div>
+    <dl class="stack reveal" id="stack"></dl>
   </div>
 </section>
 
@@ -582,29 +421,14 @@
       <p data-t-html="about.p1"></p>
       <p data-t-html="about.p2"></p>
       <p data-t-html="about.p3"></p>
-      <p data-t-html="about.p4"></p>
-      <p data-t-html="about.p5"></p>
-      <div class="about-firma"><div class="firma reveal" data-firma></div><span class="mono">Abraham Gonzalez // Clizco</span></div>
+      <div class="about-firma"><div class="firma reveal" data-firma></div><span class="mono" data-t="about.sign"></span></div>
     </div>
     <div class="reveal">
       <figure class="op-foto cut">
         <img src="img/clizco-operador.webp?v=5059459" alt="Retrato de Abraham Gonzalez en Madrid, con chaqueta negra" loading="lazy" />
-        <figcaption><span data-t="about.photo"></span><b>Clizco</b></figcaption>
+        <figcaption><span data-t="about.photo"></span><b>Abraham Gonzalez</b></figcaption>
       </figure>
-      <div class="facts" id="facts"></div>
     </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="head reveal">
-      <div>
-        <div class="kicker" data-t="proc.kicker"></div>
-        <h2 data-t="proc.title"></h2>
-      </div>
-    </div>
-    <div class="steps" id="steps"></div>
   </div>
 </section>
 
@@ -614,7 +438,6 @@
       <div class="kicker" data-t="contact.kicker"></div>
       <h2 data-t="contact.title"></h2>
       <p data-t="contact.sub"></p>
-      <div class="squad" id="squad"></div>
       <div class="contact-actions" id="contactActions"></div>
       <div class="socials" id="socials"></div>
     </div>
@@ -625,7 +448,6 @@
   <div class="wrap">
     <div class="firma firma-foot reveal" data-firma></div>
     <span id="copyright"></span>
-    <span class="mono" data-t="footer"></span>
   </div>
 </footer>
 
@@ -650,9 +472,31 @@ const PERFIL = {
     { nombre: "npm", url: "https://www.npmjs.com/package/express-audit-trail" },
     { nombre: "LinkedIn", url: "https://www.linkedin.com/in/abraham-gonzalez-dev" },
   ],
-  cv: "",                                  // ← ej: "cv-abraham-gonzalez.pdf" (vacío = no se muestra)
+  cv: { es: "cv/cv-abraham-gonzalez-es.pdf", en: "cv/cv-abraham-gonzalez-en.pdf" }, // al actualizar el CV, reemplaza estos archivos
 };
 
+/* ✏️  EXPERIENCIA: de la más reciente a la más antigua. Debe coincidir con el CV */
+const EXPERIENCIA = [
+  { es: { f: "09/2026 – Actualidad", t: "Desarrollador Full Stack (beca PROFER)", e: "Universidad Europea del Atlántico", i: ["Migré 18 web services de Moodle a su API actual sin cambiar su comportamiento, compatibles con Moodle 4.5 y 5.2.", "Creé un plugin en PHP que da prórrogas en foros por usuario o grupo, con permisos, administración y pruebas PHPUnit."] },
+    en: { f: "09/2026 – Present", t: "Full Stack Developer (PROFER scholarship)", e: "Universidad Europea del Atlántico", i: ["Migrated 18 Moodle web services to its current API without changing their behavior, compatible with Moodle 4.5 and 5.2.", "Built a PHP plugin that grants forum extensions by user or group, with permissions, admin pages and PHPUnit tests."] } },
+  { es: { f: "11/2025 – 09/2026", t: "Full Stack Engineer", e: "Rootstack, Panamá", i: ["APIs REST y microservicios con Java y Spring Boot (JPA/Hibernate, PostgreSQL), y componentes en Angular.", "Migré APIs de la versión 1 a la 2 hasta producción, con pruebas en JUnit y Mockito, Docker y CI/CD con GitLab CI y Jenkins."] },
+    en: { f: "11/2025 – 09/2026", t: "Full Stack Engineer", e: "Rootstack, Panama", i: ["REST APIs and microservices with Java and Spring Boot (JPA/Hibernate, PostgreSQL), plus Angular components.", "Migrated APIs from version 1 to 2 through to production, with JUnit and Mockito tests, Docker, and CI/CD on GitLab CI and Jenkins."] } },
+  { es: { f: "01/2025 – 11/2025", t: "Ingeniero de software freelance", e: "Clientes directos", i: ["Plataformas con React, TypeScript y Node.js, desde los requisitos hasta el despliegue y el mantenimiento.", "Integré la API de OpenAI en producción."] },
+    en: { f: "01/2025 – 11/2025", t: "Freelance Software Engineer", e: "Direct clients", i: ["Platforms with React, TypeScript and Node.js, from requirements to deployment and maintenance.", "Integrated the OpenAI API in production."] } },
+  { es: { f: "05/2024 – 08/2024", t: "Prácticas de desarrollo Full Stack", e: "Whatdoyouneed7, Panamá", i: ["Componentes reutilizables con React y TypeScript, e integración de Firebase."] },
+    en: { f: "05/2024 – 08/2024", t: "Full Stack Developer Intern", e: "Whatdoyouneed7, Panama", i: ["Reusable React and TypeScript components, and Firebase integration."] } },
+  { es: { f: "01/2020 – 05/2021", t: "Desarrollador Frontend", e: "Innovativa Web Solutions, Panamá", i: ["Web corporativa de la empresa en HTML5 y recursos visuales."] },
+    en: { f: "01/2020 – 05/2021", t: "Frontend Developer", e: "Innovativa Web Solutions, Panama", i: ["The company's corporate HTML5 website and visual assets."] } },
+];
+
+const STACK = [
+  { es: "Backend", en: "Backend", i: ["Java", "Spring Boot", "JPA/Hibernate", "Node.js", "Express", "PHP (Moodle)"] },
+  { es: "Frontend", en: "Frontend", i: ["React", "TypeScript", "Next.js", "Angular", "Tailwind CSS", "Capacitor (iOS, Android)"] },
+  { es: "Datos", en: "Data", i: ["PostgreSQL", "MySQL / MariaDB", "Firebase"] },
+  { es: "Pruebas y despliegue", en: "Testing & delivery", i: ["JUnit", "Mockito", "Jest", "PHPUnit", "Docker", "GitHub Actions", "GitLab CI", "Jenkins", "Nginx"] },
+  { es: "IA", en: "AI", i: ["OpenAI API", { es: "GPT-4o con imágenes", en: "GPT-4o vision" }] },
+  { es: "Nivel básico", en: "Basic level", i: ["Python", "Kubernetes"] },
+];
 
 // destacado: true → se muestra en grande arriba.
 // mock: dibujo de la tarjeta. Si pones imagenes: ["img/a.webp", "img/b.webp"] se usan las capturas:
@@ -716,7 +560,7 @@ const PROYECTOS = [
     links: [],
   },
   {
-    id: "piyo", mock: "factura", imagenes: ["img/piyo-2-escaneo-ia.webp", "img/piyo-1-panel.webp"],
+    id: "piyo", imagenes: ["img/piyo-2-escaneo-ia.webp", "img/piyo-1-panel.webp"],
     titulo: "Piyo",
     corto: { es: "Extrae los datos de cada factura con OCR y OpenAI.", en: "Extracts the data from every invoice with OCR and OpenAI." },
     estado: { es: "Facturas y cuentas con IA", en: "AI invoices & accounts" },
@@ -728,8 +572,24 @@ const PROYECTOS = [
       es: ["Escaneo de facturas con OCR y OpenAI API", "Gastos y reembolsos, con totales por mes y exportación", "Catálogos de cuentas, centros de costos, métodos de pago y proveedores", "Registro manual o importación desde Excel"],
       en: ["Invoice scanning with OCR and the OpenAI API", "Expenses and reimbursements, with monthly totals and export", "Catalogs for accounts, cost centers, payment methods and vendors", "Manual entry or import from Excel"],
     },
-    stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "OCR", "OpenAI API"],
-    links: [],
+    stack: ["React", "TypeScript", "Node.js", "Express", "MySQL", "OpenAI API"],
+    links: [{ es: "Caso de estudio", en: "Case study", url: "https://github.com/Clizco/piyo-case-study" }],
+  },
+  {
+    id: "spring", mock: "spring", imagen: "",
+    titulo: "spring-audit-trail",
+    corto: { es: "Librería Java: registra cada cambio de tus entidades en Spring Boot.", en: "Java library: records every change to your Spring Boot entities." },
+    estado: { es: "Open source · Java", en: "Open source · Java" },
+    resumen: {
+      es: "Librería de auditoría para Spring Boot: guarda quién cambió qué, cuándo y desde dónde. Añades la dependencia y queda registrada cada alta, edición y borrado de tus entidades.",
+      en: "Audit trail library for Spring Boot: it stores who changed what, when and from where. Add the dependency and every entity insert, update and delete is recorded.",
+    },
+    puntos: {
+      es: ["Guarda solo los campos que cambiaron, con su valor anterior y nuevo, a partir de Hibernate", "Toma el usuario autenticado de Spring Security", "Escribe después del commit: si el almacenamiento falla, tu petición no se rompe", "Los campos secretos (password, token, apiKey…) nunca llegan al registro", "Almacenamiento en memoria, JDBC o el tuyo propio"],
+      en: ["Stores only the fields that changed, with old and new values, straight from Hibernate", "Takes the authenticated user from Spring Security", "Writes after the commit: if the store fails, your request doesn't break", "Secret fields (password, token, apiKey…) never reach the log", "In-memory, JDBC or your own storage"],
+    },
+    stack: ["Java 21", "Spring Boot 4", "Hibernate", "Spring Security", "GitHub Actions"],
+    links: [{ es: "Código", en: "Code", url: "https://github.com/Clizco/spring-audit-trail" }, { es: "Artículo", en: "Article", url: { es: "blog/spring-audit-trail-vs-envers/", en: "blog/spring-audit-trail-vs-envers-en/" } }],
   },
   {
     id: "audit", mock: "audit", imagen: "",
@@ -745,7 +605,7 @@ const PROYECTOS = [
       en: ["Zero config and zero dependencies", "Redacts secrets (password, token, apiKey…) at any depth", "Pluggable storage: memory, MySQL/MariaDB or your own in 3 lines", "Writes after the response: never slows or breaks a request", "TypeScript, ESM and CommonJS"],
     },
     stack: ["TypeScript", "Express", "Vitest", "tsup", "GitHub Actions"],
-    links: [{ es: "npm", en: "npm", url: "https://www.npmjs.com/package/express-audit-trail" }, { es: "Código", en: "Code", url: "https://github.com/Clizco/express-audit-trail" }],
+    links: [{ es: "npm", en: "npm", url: "https://www.npmjs.com/package/express-audit-trail" }, { es: "Código", en: "Code", url: "https://github.com/Clizco/express-audit-trail" }, { es: "Artículo", en: "Article", url: { es: "blog/express-audit-trail/", en: "blog/express-audit-trail-en/" } }],
   },
   {
     id: "presente", mock: "presente", imagen: "",
@@ -813,145 +673,61 @@ const PROYECTOS = [
   },
 ];
 
-const SERVICIOS = [
-  { c: "var(--teal)", es: { t: "Plataformas web a medida", d: "Sistemas para operar tu negocio: paneles admin, roles y permisos, reportes y todo lo que tu equipo usa a diario.", i: ["Paneles y dashboards", "Roles y permisos", "Reportes y exportación"] },
-    en: { t: "Custom web platforms", d: "Systems to run your business: admin panels, roles and permissions, reports and everything your team uses daily.", i: ["Panels and dashboards", "Roles and permissions", "Reports and exports"] } },
-  { c: "var(--blue)", es: { t: "APIs y backend", d: "APIs REST seguras y bien probadas, con base de datos bien diseñada, autenticación y auditoría.", i: ["Node.js + Express", "PostgreSQL / MariaDB", "Tests de integración"] },
-    en: { t: "APIs & backend", d: "Secure, well-tested REST APIs with a solid database design, authentication and audit logging.", i: ["Node.js + Express", "PostgreSQL / MariaDB", "Integration tests"] } },
-  { c: "var(--coral)", es: { t: "Apps móviles", d: "Apps para iOS y Android desde una sola base de código, con notificaciones push y actualizaciones sin pasar por la tienda.", i: ["Capacitor + React", "Notificaciones push", "Actualizaciones OTA"] },
-    en: { t: "Mobile apps", d: "iOS and Android apps from a single codebase, with push notifications and updates that skip the app store.", i: ["Capacitor + React", "Push notifications", "OTA updates"] } },
-  { c: "var(--amber)", es: { t: "Automatización e IA", d: "Quito trabajo manual de tus procesos y agrego IA donde de verdad ahorra tiempo.", i: ["Flujos y aprobaciones", "Integración con OpenAI / Claude", "Jira Service Management"] },
-    en: { t: "Automation & AI", d: "I remove manual work from your processes and add AI where it actually saves time.", i: ["Workflows and approvals", "OpenAI / Claude integration", "Jira Service Management"] } },
-  { c: "var(--lime)", es: { t: "Pagos e integraciones", d: "Conecto tu sistema con pasarelas de pago, mapas, correo y servicios externos de forma segura.", i: ["Pagos con webhooks verificados", "Mapas y geolocalización", "Correo transaccional"] },
-    en: { t: "Payments & integrations", d: "I connect your system to payment gateways, maps, email and third-party services securely.", i: ["Verified payment webhooks", "Maps and geolocation", "Transactional email"] } },
-  { c: "var(--blue)", es: { t: "Despliegue y DevOps", d: "Pongo tu proyecto en línea y lo mantengo estable: servidores, HTTPS, CI y monitoreo.", i: ["DigitalOcean + Nginx", "Docker y PM2", "CI con GitHub Actions"] },
-    en: { t: "Deployment & DevOps", d: "I put your project online and keep it stable: servers, HTTPS, CI and monitoring.", i: ["DigitalOcean + Nginx", "Docker and PM2", "CI with GitHub Actions"] } },
-];
-
-const STACK = [
-  { c: "var(--teal)",  t: "Frontend",            i: ["React", "TypeScript", "JavaScript", "Tailwind CSS", "Vite", "HTML5", "CSS3"] },
-  { c: "var(--blue)",  t: "Backend",             i: ["Node.js", "Express", "Python", "FastAPI", "Socket.io", "JWT"] },
-  { c: "var(--coral)", t: "Bases de datos / Databases", i: ["PostgreSQL", "MariaDB", "MySQL", "MongoDB"] },
-  { c: "var(--amber)", t: "DevOps & Cloud",      i: ["Linux", "Nginx", "Docker", "GitHub Actions", "DigitalOcean", "PM2"] },
-];
 /* =========================== FIN DE TU INFORMACIÓN =========================== */
 
-/* ✏️  CASOS DE IA: "visual" es la ilustración de MOCKS que usa cada caso */
-const IA_CASOS = [
-  { visual: "producto", open: "davinci",
-    es: { tag: "Davinci", t: "Fichas de producto desde una foto", antes: "Escribir a mano el nombre, la descripción y las etiquetas, y buscar un precio de referencia.", con: "Subes la foto y la IA sugiere todo, con precio nuevo y usado. Tú revisas y aplicas lo que quieras." },
-    en: { tag: "Davinci", t: "Product listings from a photo", antes: "Typing the name, description and tags by hand, then looking up a reference price.", con: "Upload the photo and the AI suggests it all, with new and used prices. You review and apply what you want." } },
-  { visual: "factura", open: "piyo",
-    es: { tag: "Piyo", t: "Facturas que se leen solas", antes: "Copiar de cada factura el número, la fecha, la empresa, los impuestos y el total.", con: "Le haces una foto y la IA extrae esos datos de forma estructurada, listos para usar en el sistema." },
-    en: { tag: "Piyo", t: "Invoices that read themselves", antes: "Copying the number, date, company, taxes and total from every invoice.", con: "Take a photo and the AI extracts that data in a structured form, ready to use in the system." } },
-  { visual: "tienda", open: "getpack",
-    es: { tag: "GetPack · Store AI", t: "Un asistente que conoce tu tienda", antes: "Clientes que preguntan lo mismo una y otra vez y esperan a que alguien responda.", con: "Responde al momento y consulta tus productos antes de hablar de precio o stock, con la orden de no inventar datos." },
-    en: { tag: "GetPack · Store AI", t: "An assistant that knows your store", antes: "Customers asking the same things over and over, waiting for someone to reply.", con: "It replies right away and checks your products before mentioning price or stock, under orders not to make data up." } },
-  { visual: "ultron", open: "ultron",
-    es: { tag: "Ultron · En desarrollo", t: "Un equipo de agentes para programar", antes: "Planificar, repartir y revisar a mano cada tarea de desarrollo.", con: "Un orquestador planifica y reparte el trabajo entre 10 agentes especializados, y una persona aprueba antes del Pull Request." },
-    en: { tag: "Ultron · In progress", t: "A team of coding agents", antes: "Planning, assigning and reviewing every development task by hand.", con: "An orchestrator plans and splits the work across 10 specialized agents, and a person approves before the Pull Request." } },
-];
-
-/* ✏️  RAREZAS: legendary, epic o rare. Cambia el color y la etiqueta de cada proyecto */
-const RAREZA = { getpack: "legendary", koli: "legendary", davinci: "epic", piyo: "epic", audit: "epic", ultron: "epic", presente: "rare", jira: "rare", inspiring: "rare" };
-const RAREZAS = {
-  legendary: { color: "var(--legendary)", es: "Principal", en: "Core" },
-  epic: { color: "var(--epic)", es: "Especializado", en: "Specialized" },
-  rare: { color: "var(--rare)", es: "Complementario", en: "Supporting" },
-};
-
-/* ✏️  CARGAS: "probado" usa los id de PROYECTOS y abre su detalle */
-const CARGAS = [
-  { es: "Frontend", en: "Frontend", principal: ["React + TypeScript", "legendary"], secundaria: ["Tailwind CSS", "epic"], accesorios: ["Vite", "React Router", "Framer Motion", "ApexCharts"], probado: ["getpack", "koli", "davinci", "inspiring"] },
-  { es: "Backend", en: "Backend", principal: ["Node.js + Express", "legendary"], secundaria: ["Python + FastAPI", "epic"], accesorios: ["JWT", "Socket.io", "Vitest", "Webhooks"], probado: ["getpack", "koli", "presente", "ultron"] },
-  { es: "Datos", en: "Data", principal: ["MariaDB", "legendary"], secundaria: ["PostgreSQL", "epic"], accesorios: ["MySQL", "MongoDB", { es: "Migraciones", en: "Migrations" }, { es: "Auditoría", en: "Audit log" }], probado: ["getpack", "koli", "davinci", "presente"] },
-  { es: "DevOps", en: "DevOps", principal: ["Docker", "epic"], secundaria: ["Nginx + PM2", "epic"], accesorios: ["GitHub Actions", "DigitalOcean", "Linux", "HTTPS"], probado: ["getpack", "koli"] },
-  { es: "Móvil", en: "Mobile", principal: ["Capacitor + React", "legendary"], secundaria: ["Firebase", "rare"], accesorios: ["iOS", "Android", "Push", "Updates OTA"], probado: ["getpack"] },
-  { es: "IA", en: "AI", principal: ["Claude Agent SDK", "epic"], secundaria: ["OpenAI API", "epic"], accesorios: [{ es: "Agentes", en: "Agents" }, { es: "Aprobación humana", en: "Human approval" }, "FastAPI", "Streamlit"], probado: ["ultron", "davinci", "piyo"] },
-];
+/* ✏️  Color de cada proyecto */
+const COLOR = { getpack: "var(--legendary)", koli: "var(--legendary)", spring: "var(--green)", audit: "var(--green)", davinci: "var(--rare)", piyo: "var(--rare)", inspiring: "var(--rare)", presente: "var(--rare)", ultron: "var(--rare)", jira: "var(--rare)" };
 
 const TXT = {
   es: {
-    "nav.profile": "Perfil", "nav.projects": "Proyectos", "nav.ai": "IA", "nav.services": "Servicios", "nav.about": "Sobre mí", "nav.blog": "Blog", "nav.cta": "Contrátame",
+    "nav.exp": "Experiencia", "nav.projects": "Proyectos", "nav.skills": "Qué hago", "nav.about": "Sobre mí", "nav.blog": "Blog", "nav.cta": "Contactar",
     "hero.status": "Disponible · Empleo y freelance",
-    "hero.title1": "Software que sobrevive", "hero.title2": "en producción.",
-    "hero.sub": "Soy <strong>Clizco</strong>, o <strong>Abraham Gonzalez</strong> si nos vemos en persona: Full Stack Developer en España. Construyo plataformas web, APIs y apps que empresas reales usan todos los días: logística, flotas de vehículos, pagos y automatización. Y añado IA donde de verdad ahorra tiempo.",
-    "hero.cta1": "Contrátame", "hero.cta2": "Ver proyectos",
-    "op.label": "Perfil · Full Stack", "op.class": "Especialidad: full stack e IA",
-    "abilities": [["Auditoría", "Cada cambio queda registrado", "var(--shield)"], ["Seguridad", "Pagos confirmados mediante webhook verificado", "var(--epic)"], ["Entrega", "Del diseño al despliegue en producción", "var(--legendary)"]],
-    "feed": [["Clizco", "desplegó", "Koli"], ["GetPack", "superó", "123 tests"], ["Clizco", "publicó", "express-audit-trail"], ["Presente", "rotó el", "QR cada 20 s"], ["Davinci", "aseguró", "45 permisos"], ["Ultron", "coordinó", "10 agentes"]],
-    "proof": [["Plataformas", "3", "en producción"], ["Calidad", "123", "tests de integración en GetPack"], ["Arquitectura", "18", "módulos de API en Koli"], ["Open source", "1", "paquete publicado en npm"]],
-    "profile.kicker": "Perfil · 30 segundos", "profile.title": "Qué tipo de programador soy", "profile.sub": "Si solo tienes medio minuto, esto es lo que necesitas saber.", "profile.proof": "Prueba",
-    "profile.cards": [["Backend primero, full stack de verdad", "Diseño la base de datos, la API y la seguridad, y también la interfaz que usa tu equipo.", "Koli: API REST con 18 módulos y su panel de operaciones."], ["Lo llevo hasta producción", "No me quedo en la demo: pruebo, despliego y dejo el sistema funcionando para usuarios reales.", "GetPack: 123 tests de integración en CI, con clientes, comercios y conductores."], ["IA con los pies en la tierra", "La uso donde ahorra trabajo real, con controles para que no invente datos ni actúe sola.", "Ultron: una persona aprueba antes de abrir un Pull Request."]],
-    "profile.facts": [["Busco", "Empleo o freelance"], ["Dónde", "España · remoto, presencial o híbrido"], ["Idiomas", "Español · Inglés B2+"], ["Programando", "Desde los 15"]],
-    "ai.kicker": "IA a tu alcance", "ai.title": "IA para ahorrar trabajo real", "ai.sub": "Sin humo y sin tecnicismos: esto es lo que ya he construido y lo que puede hacer por tu negocio.",
-    "ai.before": "A mano", "ai.with": "Con IA",
-    "ai.rules": "Cómo uso la IA", "ai.rulesList": [["Primero el problema", "Si la IA no te ahorra tiempo o dinero, no la pongo."], ["Una persona decide", "La IA propone. Lo importante lo revisa y aprueba alguien."], ["Tus datos, no inventos", "Siempre que puedo, consulta tus datos antes de responder."]],
-    "ai.cta.title": "¿Qué tarea repites cada semana?", "ai.cta.sub": "Cuéntamela y te digo si la IA puede ayudarte. Y si no merece la pena, también te lo digo.", "ai.cta.btn": "Contar mi caso", "ai.cta.subj": "Tengo una tarea que quiero automatizar",
-    "doors": [{ k: "Si eres una empresa", t: "Buscas un programador", d: "Me sumo a tu equipo como Full Stack con fuerte base de backend y experiencia en sistemas reales.", i: ["Empleo remoto, presencial o híbrido", "Español e inglés B2+", "Código probado y documentado"], cta: "Hablemos de la vacante", subj: "Tengo una vacante para ti", main: true }, { k: "Si tienes un negocio", t: "Necesitas un sistema", d: "Construyo lo que tu negocio necesita, desde la idea hasta que funciona: plataformas, apps, pagos e IA.", i: ["Alcance, tiempos y costo por escrito", "Avances que puedes probar cada semana", "Despliegue, monitoreo y soporte"], cta: "Cuéntame tu idea", subj: "Hola Clizco, tengo un proyecto" }],
-    "load.kicker": "Stack · Herramientas", "load.title": "Con qué trabajo", "load.sub": "Elijo las herramientas según el problema. Aquí puedes ver qué uso y en qué proyectos reales lo he aplicado.",
-    "load.main": "Tecnología principal", "load.secondary": "Tecnología secundaria", "load.tested": "Usada en", "load.tab": "Área",
-    "work.kicker": "Proyectos", "work.title": "Lo que he construido", "work.sub": "No son ejercicios: son sistemas que hoy mueven paquetes, vehículos y dinero de verdad.",
-    "work.fav": "Mi mayor orgullo", "work.more": "Más proyectos", "work.view": "Ver caso completo", "work.details": "Ver detalles",
+    "hero.role": "Full Stack Developer · Java, Spring Boot, Node.js y React",
+    "hero.sub": "Construyo software que sobrevive en producción: APIs, plataformas web y apps para logística, flotas de vehículos y pagos. Unos 3 años de experiencia, con base fuerte en backend.",
+    "hero.cta1": "Contactar",
+    "ficha": [["Ahora", "Universidad Europea del Atlántico"], ["Antes", "Rootstack · Java y Spring Boot"], ["Estudios", "Ingeniería Informática, en curso"], ["Dónde", "Santander, España · remoto, híbrido o presencial"], ["Idiomas", "Español nativo · Inglés B2"], ["Busco", "Empleo o proyectos freelance"]],
+    "proof": [["Experiencia", "~3", "años desarrollando software"], ["Pruebas", "123", "tests de integración en GetPack"], ["APIs", "18", "módulos en la API de Koli"], ["Open source", "2", "librerías publicadas: Java y Node.js"]],
+    "exp.kicker": "Trayectoria", "exp.title": "Experiencia",
+    "estudios": [["Formación", "Grado en Ingeniería Informática", "Universidad Europea del Atlántico · en curso desde 09/2026"], ["Cursos y certificados", "Moodle Developer y Moodle Admin", "Scrum Master (LearnQuest) · Preparación AWS Cloud Practitioner (Packt)"], ["Idiomas", "Español nativo · Inglés B2", "Certificado B2.1, Università di Napoli Federico II"]],
+    "work.kicker": "Proyectos", "work.title": "Lo que he construido", "work.sub": "Dos plataformas que empresas usan a diario y, debajo, librerías open source, IA y web.",
+    "work.fav": "Mi mayor orgullo", "work.more": "Más proyectos", "work.details": "Ver detalles",
     "m.highlights": "Lo más destacado", "m.stack": "Tecnologías", "m.apps": "Una plataforma, varias apps",
-    "svc.kicker": "Servicios · Habilidades", "svc.title": "En qué te puedo ayudar", "svc.all": "Todo lo que puedo hacer", "svc.sub": "De la idea al sistema en producción, con código limpio, pruebas y documentación.",
-    "svc.kinds": ["Principal", "Backend", "Producto", "Automatización", "Integraciones", "Operaciones"],
-    "about.kicker": "Sobre mí", "about.title": "Soy Clizco.",
-    "about.p1": "Soy <strong>Clizco</strong>, o <strong>Abraham Gonzalez</strong>: desarrollador Full Stack en España, especializado en <strong>inteligencia artificial, integración de LLMs y aplicaciones escalables</strong>. Programo desde los 15, cuando <strong>mi padre</strong> me introdujo a esto.",
-    "about.p2": "Actualmente construyo soluciones empresariales con <strong>Java, Spring Boot, Node.js, React y TypeScript</strong>, y uso la IA de OpenAI para automatizar procesos, analizar documentos y optimizar flujos de trabajo.",
-    "about.p3": "He desarrollado <strong>Davinci</strong>, un sistema de gestión de activos con visión artificial, y <strong>Piyo</strong>, que procesa facturas con IA para reducir el trabajo manual. El proyecto del que más orgulloso estoy es <strong>GetPack</strong>: una plataforma de logística con apps para clientes, comercios y conductores, más su panel de administración, todo en producción.",
-    "about.p4": "Disfruto trabajar en todo el ciclo de desarrollo: <strong>arquitectura, diseño de APIs, bases de datos, integración de IA, despliegues en la nube y monitoreo</strong>.",
-    "facts": [["Alias", "Clizco"], ["Nombre", "Abraham Gonzalez"], ["Base", "España"], ["Idiomas", "Español · Inglés B2+"], ["Especialidad", "Full stack e IA"], ["Busco", "Empleo o freelance"], ["Modalidad", "Remoto, presencial o híbrido"], ["Programando", "Desde los 15"]],
-    "about.p5": "Siempre me interesa colaborar en proyectos innovadores y buscar nuevas formas de aplicar la IA a problemas reales. Y sigo siendo gamer: por eso esta página parece un lobby.",
-    "about.photo": "Retrato · Full Stack",
-    "proc.kicker": "Fases de la misión", "proc.title": "Cómo trabajo contigo",
-    "steps": [["Descubrimiento", "Hablamos de tu negocio, tus usuarios y qué problema hay que resolver primero."], ["Planificación", "Defino arquitectura, alcance, tiempos y costo claros, por escrito."], ["Construcción", "Entregas cortas con avances que puedes probar cada semana."], ["Lanzamiento", "Despliegue, monitoreo y soporte para que siga funcionando."]],
-    "contact.kicker": "Contacto", "contact.title": "Hablemos de tu próximo proyecto.", "contact.sub": "Cuéntame tu idea o tu vacante y te respondo en menos de 24 horas.",
-    "squad": [["Listo", "Clizco"], ["Plaza libre", "Tú"], ["Plaza libre", "Tu equipo"]],
+    "do.kicker": "Servicios y tecnologías", "do.title": "Qué hago", "do.proof": "Ejemplo",
+    "do.cards": [["Backend y APIs", "Diseño la base de datos, la API y la seguridad, con pruebas automáticas y despliegue incluido.", "GetPack: 123 tests contra una base de datos real en cada cambio."], ["Plataformas completas", "También hago lo que tu equipo ve y usa: paneles, permisos, reportes y apps para iOS y Android.", "Koli: el día a día de una empresa de alquiler de vehículos en un solo sistema."], ["IA donde ahorra trabajo", "La integro para leer documentos y fotos. La IA propone y una persona revisa.", "Piyo: de la foto de una factura saca proveedor, fechas e importes."]],
+    "about.kicker": "Sobre mí", "about.title": "Quién soy",
+    "about.p1": "Programo desde los 15, cuando <strong>mi padre</strong> me introdujo a esto. Firmo mis proyectos como <strong>Clizco</strong>.",
+    "about.p2": "Ahora desarrollo para Moodle en la <strong>Universidad Europea del Atlántico</strong>, donde también estudio Ingeniería Informática. Antes estuve en <strong>Rootstack</strong>, con Java y Spring Boot, y trabajé como freelance con clientes directos.",
+    "about.p3": "El proyecto del que más orgulloso estoy es <strong>GetPack</strong>: una plataforma de logística con apps para clientes, comercios y conductores, en producción en Panamá. Lo que más disfruto es llevar un sistema de principio a fin, desde la base de datos hasta que la gente lo usa.",
+    "about.photo": "Full Stack Developer", "about.sign": "Abraham Gonzalez · Clizco",
+    "contact.kicker": "Contacto", "contact.title": "¿Hablamos?", "contact.sub": "Cuéntame tu vacante o tu proyecto y te respondo en menos de 24 horas. Si es freelance, te doy alcance, tiempos y costo por escrito.",
     "contact.email": "Escríbeme por correo", "contact.copy": "Copiar correo", "contact.copied": "¡Copiado!", "contact.cv": "Descargar CV",
-    "mail.subject": "Hola Abraham, tengo un proyecto",
-    "footer": "// Deploy completado", "rights": "Todos los derechos reservados.",
+    "mail.subject": "Hola Abraham, te escribo desde tu portafolio",
+    "rights": "Todos los derechos reservados.",
   },
   en: {
-    "nav.profile": "Profile", "nav.projects": "Projects", "nav.ai": "AI", "nav.services": "Services", "nav.about": "About", "nav.blog": "Blog", "nav.cta": "Hire me",
+    "nav.exp": "Experience", "nav.projects": "Projects", "nav.skills": "What I do", "nav.about": "About", "nav.blog": "Blog", "nav.cta": "Contact",
     "hero.status": "Available · Jobs and freelance",
-    "hero.title1": "Software that survives", "hero.title2": "production.",
-    "hero.sub": "I'm <strong>Clizco</strong>, or <strong>Abraham Gonzalez</strong> when we meet in person: a Full Stack Developer based in Spain. I build web platforms, APIs and apps that real businesses use every day: logistics, vehicle fleets, payments and automation. And I add AI where it actually saves time.",
-    "hero.cta1": "Hire me", "hero.cta2": "See projects",
-    "op.label": "Profile · Full Stack", "op.class": "Specialty: full stack and AI",
-    "abilities": [["Auditability", "Every change gets recorded", "var(--shield)"], ["Security", "Payments confirmed through a verified webhook", "var(--epic)"], ["Delivery", "From design to production deployment", "var(--legendary)"]],
-    "feed": [["Clizco", "deployed", "Koli"], ["GetPack", "passed", "123 tests"], ["Clizco", "published", "express-audit-trail"], ["Presente", "rotated the", "QR every 20 s"], ["Davinci", "secured", "45 permissions"], ["Ultron", "coordinated", "10 agents"]],
-    "proof": [["Platforms", "3", "in production"], ["Quality", "123", "integration tests in GetPack"], ["Architecture", "18", "API modules in Koli"], ["Open source", "1", "package published on npm"]],
-    "profile.kicker": "Profile · 30 seconds", "profile.title": "What kind of developer I am", "profile.sub": "If you only have half a minute, this is what you need to know.", "profile.proof": "Proof",
-    "profile.cards": [["Backend first, truly full stack", "I design the database, the API and the security, and also the interface your team uses.", "Koli: a REST API with 18 modules and its operations dashboard."], ["I take it all the way to production", "I don't stop at the demo: I test, deploy and leave the system running for real users.", "GetPack: 123 integration tests in CI, serving customers, merchants and drivers."], ["Down-to-earth AI", "I use it where it saves real work, with controls so it doesn't make data up or act alone.", "Ultron: a person approves before a Pull Request is opened."]],
-    "profile.facts": [["Looking for", "A job or freelance work"], ["Where", "Spain · remote, on-site or hybrid"], ["Languages", "Spanish · English B2+"], ["Coding", "Since age 15"]],
-    "ai.kicker": "AI within reach", "ai.title": "AI that saves real work", "ai.sub": "No hype and no jargon: this is what I've already built and what it can do for your business.",
-    "ai.before": "By hand", "ai.with": "With AI",
-    "ai.rules": "How I use AI", "ai.rulesList": [["The problem comes first", "If AI won't save you time or money, I don't add it."], ["A person decides", "AI proposes. Someone reviews and approves what matters."], ["Your data, not made-up data", "Whenever possible, it checks your data before answering."]],
-    "ai.cta.title": "What task do you repeat every week?", "ai.cta.sub": "Tell me about it and I'll say whether AI can help. And if it isn't worth it, I'll tell you that too.", "ai.cta.btn": "Share my case", "ai.cta.subj": "I have a task I want to automate",
-    "doors": [{ k: "If you're a company", t: "You need a developer", d: "I join your team as a Full Stack developer with a strong backend base and experience in real systems.", i: ["Remote, on-site or hybrid", "Spanish and English B2+", "Tested, documented code"], cta: "Let's talk about the role", subj: "I have an open role for you", main: true }, { k: "If you run a business", t: "You need a system", d: "I build what your business needs, from the idea until it works: platforms, apps, payments and AI.", i: ["Scope, timeline and cost in writing", "Progress you can try every week", "Deployment, monitoring and support"], cta: "Tell me your idea", subj: "Hi Clizco, I have a project" }],
-    "load.kicker": "Stack · Tools", "load.title": "What I work with", "load.sub": "I choose the tools according to the problem. Here you can see what I use and the real projects where I've applied it.",
-    "load.main": "Primary technology", "load.secondary": "Secondary technology", "load.tested": "Used in", "load.tab": "Area",
-    "work.kicker": "Projects", "work.title": "What I've built", "work.sub": "Not exercises: systems that move real packages, vehicles and money today.",
-    "work.fav": "My proudest build", "work.more": "More projects", "work.view": "Read the case study", "work.details": "View details",
+    "hero.role": "Full Stack Developer · Java, Spring Boot, Node.js and React",
+    "hero.sub": "I build software that survives production: APIs, web platforms and apps for logistics, vehicle fleets and payments. About 3 years of experience, with a strong backend base.",
+    "hero.cta1": "Contact me",
+    "ficha": [["Now", "Universidad Europea del Atlántico"], ["Before", "Rootstack · Java and Spring Boot"], ["Studies", "Computer Engineering, in progress"], ["Where", "Santander, Spain · remote, hybrid or on-site"], ["Languages", "Native Spanish · English B2"], ["Looking for", "A job or freelance projects"]],
+    "proof": [["Experience", "~3", "years building software"], ["Testing", "123", "integration tests in GetPack"], ["APIs", "18", "modules in the Koli API"], ["Open source", "2", "published libraries: Java and Node.js"]],
+    "exp.kicker": "Career", "exp.title": "Experience",
+    "estudios": [["Education", "Computer Engineering degree", "Universidad Europea del Atlántico · in progress since 09/2026"], ["Courses and certificates", "Moodle Developer and Moodle Admin", "Scrum Master (LearnQuest) · AWS Cloud Practitioner prep (Packt)"], ["Languages", "Native Spanish · English B2", "B2.1 certificate, Università di Napoli Federico II"]],
+    "work.kicker": "Projects", "work.title": "What I've built", "work.sub": "Two platforms that companies use every day and, below them, open source libraries, AI and web.",
+    "work.fav": "My proudest build", "work.more": "More projects", "work.details": "View details",
     "m.highlights": "Highlights", "m.stack": "Tech stack", "m.apps": "One platform, several apps",
-    "svc.kicker": "Services · Abilities", "svc.title": "How I can help", "svc.all": "Everything I can do", "svc.sub": "From idea to a production system, with clean code, tests and documentation.",
-    "svc.kinds": ["Core", "Backend", "Product", "Automation", "Integrations", "Operations"],
-    "about.kicker": "About me", "about.title": "I'm Clizco.",
-    "about.p1": "I'm <strong>Clizco</strong>, or <strong>Abraham Gonzalez</strong>: a Full Stack Developer in Spain, specialized in <strong>artificial intelligence, LLM integration and scalable applications</strong>. I've been coding since I was 15, when <strong>my father</strong> introduced me to it.",
-    "about.p2": "I currently build enterprise solutions with <strong>Java, Spring Boot, Node.js, React and TypeScript</strong>, and I use OpenAI to automate processes, analyze documents and streamline workflows.",
-    "about.p3": "I built <strong>Davinci</strong>, an asset management system with computer vision, and <strong>Piyo</strong>, which processes invoices with AI to cut manual work. The project I'm proudest of is <strong>GetPack</strong>: a logistics platform with apps for customers, merchants and drivers, plus its admin panel, all in production.",
-    "about.p4": "I enjoy working across the whole development cycle: <strong>architecture, API design, databases, AI integration, cloud deployments and monitoring</strong>.",
-    "facts": [["Alias", "Clizco"], ["Name", "Abraham Gonzalez"], ["Base", "Spain"], ["Languages", "Spanish · English B2+"], ["Specialty", "Full stack & AI"], ["Looking for", "A job or freelance work"], ["Work mode", "Remote, on-site or hybrid"], ["Coding", "Since age 15"]],
-    "about.p5": "I'm always interested in collaborating on innovative projects and finding new ways to apply AI to real problems. And I'm still a gamer, which is why this page looks like a lobby.",
-    "about.photo": "Portrait · Full Stack",
-    "proc.kicker": "Mission phases", "proc.title": "How we'll work together",
-    "steps": [["Discovery", "We talk about your business, your users and which problem to solve first."], ["Planning", "I define architecture, scope, timeline and cost, in writing."], ["Build", "Short iterations with progress you can try every week."], ["Launch", "Deployment, monitoring and support so it keeps running."]],
-    "contact.kicker": "Contact", "contact.title": "Let's talk about your next project.", "contact.sub": "Tell me about your idea or your open role and I'll reply within 24 hours.",
-    "squad": [["Ready", "Clizco"], ["Open slot", "You"], ["Open slot", "Your team"]],
+    "do.kicker": "Services and technologies", "do.title": "What I do", "do.proof": "Example",
+    "do.cards": [["Backend and APIs", "I design the database, the API and the security, with automated tests and deployment included.", "GetPack: 123 tests against a real database on every change."], ["Complete platforms", "I also build what your team sees and uses: dashboards, permissions, reports and iOS and Android apps.", "Koli: the daily work of a vehicle rental company in a single system."], ["AI where it saves work", "I integrate it to read documents and photos. The AI proposes and a person reviews.", "Piyo: gets the vendor, dates and amounts from a photo of an invoice."]],
+    "about.kicker": "About me", "about.title": "Who I am",
+    "about.p1": "I've been coding since I was 15, when <strong>my father</strong> introduced me to it. I sign my projects as <strong>Clizco</strong>.",
+    "about.p2": "I currently develop for Moodle at <strong>Universidad Europea del Atlántico</strong>, where I'm also studying Computer Engineering. Before that I was at <strong>Rootstack</strong>, working with Java and Spring Boot, and I freelanced for direct clients.",
+    "about.p3": "The project I'm proudest of is <strong>GetPack</strong>: a logistics platform with apps for customers, merchants and drivers, in production in Panama. What I enjoy most is taking a system from start to finish, from the database until people are using it.",
+    "about.photo": "Full Stack Developer", "about.sign": "Abraham Gonzalez · Clizco",
+    "contact.kicker": "Contact", "contact.title": "Let's talk", "contact.sub": "Tell me about your open role or your project and I'll reply within 24 hours. For freelance work, you get scope, timeline and cost in writing.",
     "contact.email": "Email me", "contact.copy": "Copy email", "contact.copied": "Copied!", "contact.cv": "Download CV",
-    "mail.subject": "Hi Abraham, I have a project",
-    "footer": "// Deploy complete", "rights": "All rights reserved.",
+    "mail.subject": "Hi Abraham, I'm writing from your portfolio",
+    "rights": "All rights reserved.",
   },
 };
 
@@ -966,24 +742,6 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------------------------- mockups ---------------------------- */
 const MOCKS = {
-  producto: () => `
-    <div class="mk ia-mk">
-      <div class="ia-prod-foto"><svg viewBox="0 0 78 88" aria-hidden="true"><path d="M23 4h32a4 4 0 0 1 4 4l-3 32H22L19 8a4 4 0 0 1 4-4Z" fill="#26262c"/><rect x="16" y="42" width="46" height="9" rx="4" fill="#3a3a42"/><path d="M36 51h6v17h-6z" fill="#77767c"/><path d="M39 68 15 78M39 68l24 10M39 68v14" stroke="#26262c" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="82" r="4" fill="#111"/><circle cx="64" cy="82" r="4" fill="#111"/><circle cx="39" cy="84" r="4" fill="#111"/></svg><span>${lang === "en" ? "Detected product" : "Producto detectado"}</span></div>
-      <div class="ia-flecha">➜</div>
-      <div class="ia-json"><div><small>name</small>${lang === "en" ? "Detected product" : "Producto detectado"}</div><div><small>tags</small>${lang === "en" ? "category, condition" : "categoría, estado"}</div><div><small>price_new</small>${lang === "en" ? "Suggested" : "Sugerido"}</div><div><small>price_used</small>${lang === "en" ? "Suggested" : "Sugerido"}</div></div>
-    </div>`,
-  factura: () => `
-    <div class="mk ia-mk">
-      <div class="ia-papel"><b>${lang === "en" ? "Local business" : "Comercio local"}</b><span>${lang === "en" ? "Invoice" : "Factura"} · OCR</span><i></i><i></i><i></i><span>${lang === "en" ? "Structured data" : "Datos estructurados"}</span></div>
-      <div class="ia-flecha">➜</div>
-      <div class="ia-json"><div><small>invoice_number</small>${lang === "en" ? "Extracted" : "Extraído"}</div><div><small>company_name</small>${lang === "en" ? "Detected" : "Detectado"}</div><div><small>subtotal</small>${lang === "en" ? "Extracted" : "Extraído"}</div><div><small>taxes</small>${lang === "en" ? "Extracted" : "Extraído"}</div><div><small>total</small>${lang === "en" ? "Calculated" : "Calculado"}</div></div>
-    </div>`,
-  tienda: () => `
-    <div class="mk ia-chat">
-      <div class="yo">${lang === "en" ? "Do you have cordless drills?" : "¿Tienen taladros inalámbricos?"}</div>
-      <div class="bot">${lang === "en" ? "Yes, I found this option in the store:" : "Sí, encontré esta opción en la tienda:"}</div>
-      <div class="prod"><span class="foto"></span><div><b>${lang === "en" ? "Cordless drill" : "Taladro inalámbrico"}</b><small>${lang === "en" ? "Product data found" : "Datos del producto encontrados"}</small></div></div>
-    </div>`,
   getpack: () => `
     <div class="mk row float" style="justify-content:center;align-items:center;gap:16px">
       <div class="phone"><div style="padding:24px 10px 10px">
@@ -1032,6 +790,19 @@ const MOCKS = {
         </div>
         <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:4px">${["obras.ver", "obras.editar", "reportes.exportar", "usuarios.admin"].map((p) => `<span class="chip mono" style="background:#2a2936;color:#b5b3c2">${p}</span>`).join("")}<span class="chip" style="color:#8d8b9b">+41</span></div>
       </div>
+    </div>`,
+  spring: () => `
+    <div class="mk win float" style="font-family:var(--mono)">
+      <div class="win-bar"><i></i><i></i><i></i><u>audit_logs</u></div>
+      <div style="padding:12px;line-height:1.7;font-size:9.5px;white-space:pre">{
+  <span style="color:#ff6b8b">"action"</span>: <span style="color:#9be564">"UPDATE"</span>,
+  <span style="color:#ff6b8b">"entityType"</span>: <span style="color:#9be564">"VEHICLE"</span>,
+  <span style="color:#ff6b8b">"changes"</span>: {
+    <span style="color:#ff6b8b">"mileage"</span>: { <span style="color:#ff6b8b">"old"</span>: <span style="color:#ffb547">12400</span>, <span style="color:#ff6b8b">"new"</span>: <span style="color:#ffb547">12650</span> }
+  },
+  <span style="color:#ff6b8b">"actor"</span>: { <span style="color:#ff6b8b">"id"</span>: <span style="color:#9be564">"ana"</span> }
+}</div>
+      <div style="border-top:1px solid #24232f;padding:7px 12px;color:#8d8b9b;font-size:9px">Java 21 · Spring Boot 4 · Hibernate</div>
     </div>`,
   audit: () => `
     <div class="mk win float" style="font-family:var(--mono)">
@@ -1107,60 +878,42 @@ const fotos = (p) => (p.imagenes?.length ? p.imagenes : p.imagen ? [p.imagen] : 
 const visual = (p) => { const f = fotos(p)[0]; return f ? `<img src="${esc(f)}" alt="${esc(p.titulo)}" loading="lazy" />` : (MOCKS[p.mock] || (() => ""))(); };
 
 /* ---------------------------- render ---------------------------- */
-const rarOf = (p) => RAREZAS[RAREZA[p.id] || "rare"];
-const rarityHTML = (p) => `<span class="rarity"><b>${esc(L(rarOf(p)))}</b>${esc(L(p.estado))}${p.favorito ? `<em class="fav">★ ${t("work.fav")}</em>` : ""}</span>`;
+const colorOf = (p) => COLOR[p.id] || "var(--rare)";
+const estadoHTML = (p) => `<span class="estado">${esc(L(p.estado))}${p.favorito ? `<em class="fav">★ ${t("work.fav")}</em>` : ""}</span>`;
 const appsHTML = (p) => (p.apps?.length ? `<div class="apps">${p.apps.map((a) => `<div class="app cut"><b>${esc(L(a))}</b><span>${esc(L(a.d))}</span></div>`).join("")}</div>` : "");
-const linksHTML = (p) => p.links.map((l, i) => `<a class="link ${i === 0 ? "solid" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(L(l))} ↗</a>`).join("");
+const linksHTML = (p) => p.links.map((l, i) => `<a class="link ${i === 0 ? "solid" : ""}" href="${esc(L(l.url))}" target="_blank" rel="noopener">${esc(L(l))} ↗</a>`).join("");
 const socialIcon = (name) => {
   const key = name.toLowerCase();
   if (key === "github") return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.51c.48.09.65-.21.65-.46v-1.68c-2.65.58-3.21-1.12-3.21-1.12-.44-1.1-1.07-1.39-1.07-1.39-.87-.6.07-.59.07-.59.96.07 1.47.99 1.47.99.86 1.47 2.25 1.05 2.8.8.09-.62.34-1.05.61-1.29-2.12-.24-4.35-1.06-4.35-4.72 0-1.04.37-1.89.98-2.56-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.98A9.1 9.1 0 0 1 12 7.9c.81 0 1.63.11 2.39.34 1.82-1.24 2.62-.98 2.62-.98.52 1.31.19 2.28.09 2.52.61.67.98 1.52.98 2.56 0 3.67-2.23 4.48-4.36 4.72.35.3.65.87.65 1.76v2.61c0 .25.17.55.66.46A9.5 9.5 0 0 0 12 2.5Z"/></svg>';
   if (key === "linkedin") return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.3H2.7V21h2.5V8.3ZM4 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM21.3 13.7c0-3.83-2.04-5.62-4.76-5.62-2.2 0-3.18 1.21-3.73 2.06V8.3h-2.5V21h2.5v-6.3c0-1.66.31-3.27 2.37-3.27 2.03 0 2.06 1.9 2.06 3.38V21h2.5l.01-7.3Z"/></svg>';
   return "";
 };
-const WEAPONS = {
-  main: '<svg viewBox="0 0 240 80" aria-hidden="true"><path d="M28 18h184v10H28zM28 35h124v10H28zM28 52h166v10H28z"/><circle cx="216" cy="23" r="6"/><circle cx="168" cy="40" r="6"/><circle cx="208" cy="57" r="6"/></svg>',
-  secondary: '<svg viewBox="0 0 240 80" aria-hidden="true"><rect x="28" y="16" width="184" height="48" rx="8"/><path d="M48 30h68v8H48zM48 45h108v8H48z"/><circle cx="188" cy="34" r="6" fill="var(--card)"/><circle cx="188" cy="50" r="6" fill="var(--card)"/></svg>',
-};
-let carga = 0;
-
-function renderLoadout() {
-  $("#tabs").innerHTML = CARGAS.map((c, i) => `<button class="tab" role="tab" aria-selected="${i === carga}" data-load="${i}"><small>${i + 1}</small>${esc(L(c))}</button>`).join("");
-  const c = CARGAS[carga];
-  const slot = (kind, label, [name, rar]) => `
-    <div class="slot cut" style="--c:${RAREZAS[rar].color}">
-      <div class="slot-label"><span>${label}</span><b>${esc(L(RAREZAS[rar]))}</b></div>
-      ${WEAPONS[kind]}
-      <h3>${esc(name)}</h3>
-    </div>`;
-  $("#loadout").innerHTML = `
-    <div class="slots">${slot("main", t("load.main"), c.principal)}${slot("secondary", t("load.secondary"), c.secundaria)}</div>
-    <div class="attach">${c.accesorios.map((a) => `<div class="att cut"><i></i>${esc(L(a))}</div>`).join("")}</div>
-    <div class="tested"><span>${t("load.tested")}:</span>${c.probado.map((id) => { const p = PROYECTOS.find((x) => x.id === id); return p ? `<button data-open="${id}">${esc(p.titulo)}</button>` : ""; }).join("")}</div>`;
-}
-
 function renderStatic() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
   document.querySelectorAll("[data-t-html]").forEach((el) => (el.innerHTML = t(el.dataset.tHtml)));
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  $("#brandName").textContent = PERFIL.alias;
+  $("#brandName").textContent = PERFIL.nombre;
+  $("#nombre").innerHTML = PERFIL.nombre.split(" ").map((n, i) => `<span${i ? ' class="hl"' : ""}>${esc(n)}</span>`).join(" ");
+  ["#heroCv", "#expCv"].forEach((s) => { $(s).hidden = !PERFIL.cv; if (PERFIL.cv) $(s).href = L(PERFIL.cv); });
   $("#copyright").textContent = `© ${new Date().getFullYear()} ${PERFIL.nombre} · ${PERFIL.alias}. ${t("rights")}`;
 
-  $("#abilities").innerHTML = t("abilities").map(([k, d, c]) => `<div class="ability" style="--c:${c}"><b>${k}</b><span>${d}</span></div>`).join("");
+  $("#ficha").innerHTML = t("ficha").map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
   $("#proof").innerHTML = t("proof").map(([s, n, l]) => `<div class="proof-item"><small>${s}</small><b>${n}</b><span>${l}</span></div>`).join("");
 
-  renderLoadout();
-  $("#inventory").innerHTML = STACK.map((g) => `<div style="--c:${g.c}"><h4>${esc(g.t)}</h4><p>${g.i.map(esc).join(" · ")}</p></div>`).join("");
+  $("#puestos").innerHTML = EXPERIENCIA.map((x) => { const d = x[lang]; return `
+    <article class="puesto reveal"><time>${esc(d.f)}</time><div><h3>${esc(d.t)} <span>· ${esc(d.e)}</span></h3><ul>${d.i.map((y) => `<li>${esc(y)}</li>`).join("")}</ul></div></article>`; }).join("");
+  $("#estudios").innerHTML = t("estudios").map(([a, b, c]) => `<div><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join("");
 
   $("#featured").innerHTML = PROYECTOS.filter((p) => p.destacado).map((p) => `
-    <article class="feat cut reveal" data-open="${p.id}" role="button" tabindex="0" aria-label="${esc(p.titulo)}: ${t("work.details")}" style="--c:${rarOf(p).color}">
+    <article class="feat cut reveal" data-open="${p.id}" role="button" tabindex="0" aria-label="${esc(p.titulo)}: ${t("work.details")}" style="--c:${colorOf(p)}">
       <div class="feat-visual" aria-hidden="true">${visual(p)}${p.mosaico ? `<div class="shots ${p.mosaicoAncho ? "wide" : ""}">${p.mosaico.map((s) => `<img src="${esc(s)}" alt="" loading="lazy" />`).join("")}</div>` : ""}</div>
       <div class="feat-body">
-        ${rarityHTML(p)}
+        ${estadoHTML(p)}
         <h3>${esc(p.titulo)}</h3>
         <p>${esc(L(p.resumen))}</p>
         ${appsHTML(p)}
-        <ul class="feat-list">${L(p.puntos).slice(0, p.apps ? 3 : 4).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <ul class="feat-list">${L(p.puntos).slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         <div class="tags">${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
         <div class="links">${linksHTML(p)}</div>
       </div>
@@ -1168,40 +921,14 @@ function renderStatic() {
 
   renderGrid();
 
-  const kinds = t("svc.kinds"), keys = ["R", "Q", "E", "F", "G", "C"];
-  $("#services").innerHTML = SERVICIOS.map((s, i) => { const d = s[lang]; return `
-    <div class="service cut reveal" style="--c:${s.c}"><span class="num"><kbd>${keys[i]}</kbd>${kinds[i]}</span><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p><ul>${d.i.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`; }).join("");
-
-  $("#facts").innerHTML = t("facts").map(([a, b]) => `<div class="fact cut"><small>${a}</small><b>${b}</b></div>`).join("");
-  $("#perfilCards").innerHTML = t("profile.cards").map(([a, b, c], i) => `<div class="perfil-c cut reveal"><span class="num">0${i + 1}</span><h3>${a}</h3><p>${b}</p><div class="prueba"><b>${t("profile.proof")}</b>${c}</div></div>`).join("");
-  $("#perfilDatos").innerHTML = t("profile.facts").map(([a, b]) => `<div><small>${a}</small><b>${b}</b></div>`).join("");
-  $("#iaCasos").innerHTML = IA_CASOS.map((c) => { const d = c[lang]; return `
-    <article class="ia-caso cut reveal">
-      <div class="ia-visual">${MOCKS[c.visual]()}</div>
-      <div class="ia-texto">
-        <span class="ia-tag">${esc(d.tag)}</span>
-        <h3>${esc(d.t)}</h3>
-        <div class="ia-par"><small>${t("ai.before")}</small><p>${esc(d.antes)}</p></div>
-        <div class="ia-par con"><small>${t("ai.with")}</small><p>${esc(d.con)}</p></div>
-        ${c.open ? `<button class="card-cta" data-open="${c.open}">${t("work.details")} »</button>` : ""}
-      </div>
-    </article>`; }).join("");
-  $("#iaReglas").innerHTML = t("ai.rulesList").map(([a, b]) => `<div class="cut"><b>${a}</b><span>${b}</span></div>`).join("");
-  $("#puertas").innerHTML = t("doors").map((d) => `
-    <div class="puerta cut reveal">
-      <small>${d.k}</small><h3>${d.t}</h3><p>${d.d}</p>
-      <ul>${d.i.map((x) => `<li>${x}</li>`).join("")}</ul>
-      <a class="btn ${d.main ? "btn-primary" : "btn-ghost"}" href="mailto:${PERFIL.email}?subject=${encodeURIComponent(d.subj)}">${d.cta}</a>
-    </div>`).join("");
-  $("#iaCtaBtn").href = `mailto:${PERFIL.email}?subject=${encodeURIComponent(t("ai.cta.subj"))}`;
-  $("#steps").innerHTML = t("steps").map(([a, b], i) => `<div class="step reveal"><b>${lang === "es" ? "Fase" : "Phase"} 0${i + 1}</b><h3>${a}</h3><p>${b}</p></div>`).join("");
-  $("#squad").innerHTML = t("squad").map(([s, n], i) => `<div class="cut ${i ? "open" : ""}"><small>${s}</small><b>${n}</b></div>`).join("");
+  $("#hago").innerHTML = t("do.cards").map(([a, b, c]) => `<div class="perfil-c cut reveal"><h3>${a}</h3><p>${b}</p><div class="prueba"><b>${t("do.proof")}</b>${c}</div></div>`).join("");
+  $("#stack").innerHTML = STACK.map((g) => `<div><dt>${esc(L(g))}</dt><dd>${g.i.map((x) => esc(L(x))).join(" · ")}</dd></div>`).join("");
 
   const mail = PERFIL.email ? `mailto:${PERFIL.email}?subject=${encodeURIComponent(t("mail.subject"))}` : "";
   $("#contactActions").innerHTML =
     (mail ? `<a class="btn btn-primary" href="${mail}">${t("contact.email")}</a><button class="btn btn-ghost copy" id="copyBtn">${t("contact.copy")}</button>` : "") +
     (PERFIL.whatsapp ? `<a class="btn btn-ghost" href="https://wa.me/${esc(PERFIL.whatsapp)}" target="_blank" rel="noopener">WhatsApp ↗</a>` : "") +
-    (PERFIL.cv ? `<a class="btn btn-ghost" href="${esc(PERFIL.cv)}" download>${t("contact.cv")}</a>` : "");
+    (PERFIL.cv ? `<a class="btn btn-ghost" href="${esc(L(PERFIL.cv))}" download>${t("contact.cv")}</a>` : "");
   const redes = PERFIL.redes.filter((r) => r.url);
   $("#quickSocials").innerHTML = redes.filter((r) => ["github", "linkedin"].includes(r.nombre.toLowerCase())).map((r) => `<a class="quick-social" href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="${esc(r.nombre)}">${socialIcon(r.nombre)}<span>${esc(r.nombre)}</span></a>`).join("");
   $("#socials").innerHTML = redes.map((r) => `<a class="link social-link" href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="${esc(r.nombre)}">${socialIcon(r.nombre)}<span>${esc(r.nombre)} ↗</span></a>`).join("");
@@ -1209,15 +936,15 @@ function renderStatic() {
   observe();
 }
 
-/* ✏️  Orden de "Más proyectos". Filas: 2 grandes, 3 medianas, 2 grandes */
-const MAS_PROYECTOS = ["davinci", "piyo", "audit", "presente", "ultron", "inspiring", "jira"];
+/* ✏️  Qué sale en "Más proyectos" y en qué orden. Fuera por ahora: "ultron" (en desarrollo) y "jira" */
+const MAS_PROYECTOS = ["spring", "piyo", "davinci", "audit", "inspiring", "presente"];
 function renderGrid() {
   const list = MAS_PROYECTOS.map((id) => PROYECTOS.find((p) => p.id === id));
   $("#grid").innerHTML = list.map((p, i) => `
-    <button class="card cut" data-open="${p.id}" style="--c:${rarOf(p).color};animation-delay:${i * 50}ms" aria-label="${esc(p.titulo)}: ${t("work.details")}">
+    <button class="card cut" data-open="${p.id}" style="--c:${colorOf(p)};animation-delay:${i * 50}ms" aria-label="${esc(p.titulo)}: ${t("work.details")}">
       <div class="card-visual" aria-hidden="true">${visual(p)}</div>
       <div class="card-body">
-        ${rarityHTML(p)}
+        ${estadoHTML(p)}
         <h4>${esc(p.titulo)}</h4>
         <p>${esc(L(p.corto))}</p>
         <span class="card-cta">${t("work.details")} »</span>
@@ -1230,12 +957,12 @@ const modal = $("#modal");
 function openProject(id) {
   const p = PROYECTOS.find((x) => x.id === id);
   if (!p) return;
-  modal.style.setProperty("--c", rarOf(p).color);
+  modal.style.setProperty("--c", colorOf(p));
   $("#mVisual").innerHTML = visual(p).replace('loading="lazy"', 'loading="eager"');
   const fs = fotos(p);
   $("#mThumbs").innerHTML = fs.length > 1 ? fs.map((s, i) => `<button class="m-thumb" data-thumb="${esc(s)}" aria-pressed="${i === 0}" aria-label="${esc(p.titulo)} ${i + 1}/${fs.length}"><img src="${esc(s)}" alt="" loading="lazy" /></button>`).join("") : "";
   $("#mBody").innerHTML = `
-    ${rarityHTML(p)}
+    ${estadoHTML(p)}
     <h3 id="mTitle">${esc(p.titulo)}</h3>
     <p>${esc(L(p.resumen))}</p>
     ${p.apps?.length ? `<h4>${t("m.apps")}</h4>${appsHTML(p)}` : ""}
@@ -1260,10 +987,8 @@ document.addEventListener("click", (e) => {
     document.querySelectorAll("[data-thumb]").forEach((b) => b.setAttribute("aria-pressed", b === thumb));
     return;
   }
-  const tab = e.target.closest("[data-load]");
-  if (tab) { carga = +tab.dataset.load; renderLoadout(); $(`[data-load="${carga}"]`).focus(); return; }
   const l = e.target.closest("[data-lang]");
-  if (l && l.dataset.lang !== lang) { lang = l.dataset.lang; store.set("lang", lang); renderStatic(); startFeed(); return; }
+  if (l && l.dataset.lang !== lang) { lang = l.dataset.lang; store.set("lang", lang); renderStatic(); return; }
   const copy = e.target.closest("#copyBtn");
   if (copy) {
     navigator.clipboard?.writeText(PERFIL.email).then(() => {
@@ -1282,34 +1007,19 @@ document.addEventListener("keydown", (e) => {
   openProject(open.dataset.open);
 });
 
-const nav = $("#nav"), burger = $("#burger"), shieldBar = $("#shieldBar");
+const nav = $("#nav"), burger = $("#burger"), progreso = $("#progreso");
 function closeMenu() { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
 burger.addEventListener("click", () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
-function updateShield() {
+function updateProgreso() {
   const max = document.documentElement.scrollHeight - innerHeight;
-  shieldBar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+  progreso.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
 }
-addEventListener("scroll", updateShield, { passive: true });
-addEventListener("resize", updateShield);
+addEventListener("scroll", updateProgreso, { passive: true });
+addEventListener("resize", updateProgreso);
 
 /* ---------------------------- reveal ---------------------------- */
 const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }) : null;
 function observe() { document.querySelectorAll(".reveal:not(.in)").forEach((el) => (io ? io.observe(el) : el.classList.add("in"))); }
-
-/* ---------------------------- feed de logros ---------------------------- */
-let feedTimer;
-function startFeed() {
-  clearInterval(feedTimer);
-  const el = $("#feed"), rows = t("feed");
-  const row = ([a, v, b]) => `<div>${esc(a)} <i>» ${esc(v)} «</i> <em>${esc(b)}</em></div>`;
-  let i = 4;
-  el.innerHTML = rows.slice(0, 4).map(row).join("");
-  if (reducedMotion) return;
-  feedTimer = setInterval(() => {
-    el.insertAdjacentHTML("beforeend", row(rows[i++ % rows.length]));
-    el.firstElementChild.remove();
-  }, 2600);
-}
 
 /* ---------------------------- firma ---------------------------- */
 const FIRMA = {"vb":[64,12,754,261],"ink":"M221.5 69.8L221.1 68.3L220.8 66.2L220.4 63.6L220 60.8L219.4 57.8L218.6 54.7L217.7 51.6L216.4 48.6L214.8 45.8L212.7 43.5L210.5 41.6L208 40L205.4 38.4L202.4 37.1L199.3 35.9L195.9 35L192.3 34.6L188.5 34.4L184.4 34.3L180.2 34.8L175.9 35.9L171.4 37.5L166.7 39.5L161.8 41.8L156.9 44.4L152 47.3L147 50.5L142.2 53.8L137.5 57.3L132.9 60.9L128.5 64.8L124.2 69L119.9 73.5L115.7 78.2L111.6 83.1L107.6 88.1L103.8 93.1L100.2 98.1L96.8 103.1L93.6 108.1L90.6 112.9L87.8 117.9L85 123L82.4 128.1L80 133.2L77.8 138.4L75.9 143.5L74.2 148.7L72.9 153.8L71.9 158.8L71.3 163.8L71 168.8L71 173.8L71.3 178.8L71.9 183.7L72.9 188.6L74.3 193.2L76.2 197.7L78.8 201.7L81.9 205.3L85.5 208.2L89.4 210.6L93.6 212.6L98 214.2L102.6 215.4L107.2 216.2L112 216.6L116.9 216.7L121.7 216.4L126.5 216.1L131.5 215.2L136.5 214L141.7 212.3L147 210.3L152.4 207.9L157.9 205.3L163.3 202.5L168.8 199.5L174.2 196.3L179.5 193L184.9 189.5L190.2 185.7L195.6 181.6L200.9 177.3L206.3 172.8L211.6 168.1L217 163.3L222.3 158.4L227.6 153.5L233 148.5L238.4 143.3L243.9 137.8L249.6 132.1L255.2 126.2L260.8 120.3L266.3 114.4L271.7 108.6L276.8 102.9L281.6 97.4L286.2 92.2L290.4 87.2L294.6 82.2L298.5 77.3L302.3 72.5L305.9 67.8L309.2 63.3L312.3 59.1L315.1 55.1L317.6 51.3L319.8 47.9L321.8 44.8L323.5 41.8L324.9 39.1L326.1 36.5L327.1 34.1L327.8 31.8L328.2 29.4L328.1 26.9L327.4 24.4L325.8 22.1L323.5 20.5L321.1 19.6L318.6 19.1L315.9 19.1L313 18.9L309.9 19L306.6 19.5L303.2 20.6L299.7 22.2L296.3 24.5L293.3 27.3L290.3 30.5L287.4 34.1L284.5 38L281.5 42.2L278.5 46.7L275.5 51.4L272.5 56.2L269.5 61.2L266.4 66.2L263.3 71.5L260 77.2L256.6 83.2L253.1 89.5L249.7 95.9L246.3 102.3L243 108.7L239.9 115L236.9 121.1L234.2 126.8L231.7 132.4L229.2 138L226.8 143.5L224.4 149L222.2 154.4L220.2 159.7L218.4 164.8L216.8 169.7L215.5 174.3L214.6 178.8L214 183.1L213.8 187.3L213.9 191.4L214.5 195.3L215.5 199L217 202.5L219.2 205.7L222.1 208.3L225.8 209.9L229.8 210.2L233.5 209.4L236.8 208.9L240.1 207.9L243.4 206.5L246.8 204.7L250.3 202.8L253.8 200.6L257.3 198.2L260.7 195.6L264.1 192.9L267.4 189.8L270.9 186.1L274.4 182.1L278 177.8L281.5 173.4L284.9 169L288.1 164.8L291.2 160.8L294 157.2L296.5 154.1L298.8 151.3L301 148.4L303.1 145.6L305.2 143.1L307.2 141L308.9 139.4L309.7 138.1L309.8 138L304.9 140.1L296.1 134.9L296.2 133.6L295.9 135.2L295.5 138.2L295 142.1L294.1 146.5L293 151.1L291.7 155.8L290.4 160.4L289.3 164.8L288.6 168.8L288.1 172.3L287.6 175.9L287.2 179.5L286.8 183.1L286.5 186.7L286.4 190.3L286.6 193.9L287.3 197.5L289 201.3L292.4 204.4L296.7 205.6L300.4 205.5L303.5 204.7L306.4 204.2L309.2 203.3L312.1 202.1L314.9 200.7L317.8 199.1L320.7 197.2L323.6 195.2L326.6 192.7L329.7 189.7L332.9 186.4L336.1 182.8L339.4 179.1L342.6 175.4L345.9 171.7L349 168.3L352 165.2L354.8 162.6L357.4 160.2L359.9 158L362.2 155.9L364.4 154.1L366.5 152.4L368.6 150.9L370.8 149.4L373.2 148.1L375.8 146.8L378.7 145.5L382 144.3L385.9 143.1L390.2 141.9L394.6 140.8L399.2 139.9L403.7 139.1L408 138.5L412 138.1L415.5 137.9L418.5 138.2L421 138.8L423.5 139.6L425.7 140.6L427.4 141.8L428.3 143.2L428.2 144.3L427 144.6L425.4 143.1L425.1 140.9L426 139.9L426.3 141L425.2 143.4L423.2 146.3L420.3 149.6L416.8 153.1L412.9 156.7L408.7 160.4L404.3 164L400 167.6L395.8 171.1L391.6 174.6L387 178.4L382 182.3L376.9 186.2L371.8 190.2L366.7 194.1L361.8 197.7L357.3 201.2L353.3 204.3L349.8 207L346.8 209.3L344.1 211.4L341.6 213.3L339.2 214.9L337 216.3L334.9 217.6L333.2 219.5L331.4 222.6L332.6 230.3L341.2 232.2L344.3 231.3L346.3 230.4L348 228.9L349.8 227.1L352 225.3L354.4 223.4L357.2 221.6L360.3 219.8L363.5 218.1L366.8 216.5L370.6 214.9L374.8 213.1L379.5 211.2L384.4 209.3L389.5 207.3L394.7 205.3L399.8 203.4L404.7 201.4L409.2 199.5L413.4 197.6L417.2 195.8L421 193.8L424.6 191.8L428.1 189.9L431.4 187.9L434.5 186.1L437.3 184.4L439.7 182.8L441.8 181.6L443.5 180.6L442.9 179.4L441.1 180.3L438.9 181.5L436.3 182.7L433.4 184.2L430.3 185.8L426.9 187.5L423.3 189.3L419.6 191L415.8 192.7L411.9 194.4L407.8 196L403.2 197.7L398.3 199.5L393.2 201.3L388 203.2L382.8 205L377.8 206.7L373 208.4L368.6 210L364.7 211.5L361.1 213L357.6 214.6L354.3 216.1L351.2 217.5L348.3 218.7L345.6 219.6L343.3 220.1L341.6 220.3L341 220.4L342.5 219.8L350.3 221.2L351.5 227.8L350.4 229.3L350.2 229.1L350.2 227.7L350.9 226L352.1 224L353.7 221.8L355.9 219.5L358.4 217L361.4 214.3L365.2 211.1L369.5 207.6L374.3 203.9L379.3 200.1L384.5 196.1L389.7 192.1L394.7 188.2L399.5 184.4L403.9 180.9L408.1 177.5L412.4 174L416.9 170.4L421.4 167L425.8 163.6L430 160.4L433.9 157.4L437.6 154.5L440.9 151.6L443.9 148.1L445.9 143.2L445.3 137.5L442.2 133.1L438.4 130.8L434.8 129.8L431.4 129.5L428.2 129.4L425 129.4L421.8 129.6L418.7 129.8L415.2 130.1L411.3 130.5L407 131L402.4 131.8L397.7 132.6L393 133.6L388.3 134.7L383.9 135.9L379.7 137.1L375.9 138.5L372.6 139.9L369.5 141.4L366.8 143L364.3 144.8L361.9 146.6L359.6 148.5L357.4 150.6L355.1 152.7L352.7 155L350 157.4L347 160.3L343.9 163.5L340.7 167L337.4 170.7L334.1 174.4L330.8 178L327.6 181.3L324.5 184.3L321.6 186.9L319 188.8L316.4 190.4L313.8 191.8L311.3 192.9L308.9 193.7L306.7 194.2L304.7 194.4L303.3 194.3L302.4 193.3L302.8 192.1L304.2 191.6L305.5 192L305.7 191.9L305.3 190.8L304.9 189L304.5 186.5L304.3 183.7L304.3 180.7L304.5 177.5L304.7 174.2L305 171.2L305.5 168.2L306.3 164.5L307.5 160.4L309 156.1L310.7 151.8L312.5 147.7L314.4 143.9L315.9 140.5L316.7 137.3L317 133.1L307.7 126.9L301.7 129.7L300.2 131.5L299 133.3L298.3 135.7L297.4 138.4L296.2 141.3L294.7 144.2L292.9 147L290.9 149.9L288.5 153L285.7 156.6L282.7 160.6L279.4 164.8L276 169.1L272.5 173.3L269 177.4L265.5 181.1L262.2 184.4L259.1 187.1L256.1 189.5L252.9 191.7L249.6 193.8L246.3 195.5L243.1 197L240.1 198.1L237.4 198.8L235.1 199.2L233.5 199.1L232.9 197.8L233.3 196.6L233.7 195.8L233.7 195.2L233.5 194.3L233.1 193L232.6 191.3L232.1 189.3L231.8 186.8L231.7 184.1L231.8 181.2L232.3 177.8L233 174L234.1 169.7L235.5 165L237.2 160.1L239.1 154.9L241.2 149.6L243.4 144.1L245.8 138.6L248.2 133.2L250.7 127.6L253.5 121.7L256.6 115.5L259.7 109.2L263 102.9L266.3 96.6L269.7 90.5L273 84.6L276.1 79L279.2 73.8L282.1 68.9L285.1 64.1L288.1 59.4L291 55L293.8 50.8L296.6 46.9L299.3 43.4L301.8 40.3L304.1 37.6L306.1 35.5L307.7 33.8L309.3 32.4L310.9 31.3L312.6 30.3L314.2 29.6L315.8 29.2L317 29.5L317.9 29.8L318.2 30.1L317.9 29.9L317.6 29.4L317.7 29.2L317.9 29.6L318.1 30.5L318.1 31.9L317.8 33.7L317.2 35.9L316.3 38.3L315 41.1L313.4 44.1L311.5 47.4L309.2 51.1L306.5 55L303.6 59.3L300.3 63.7L296.9 68.3L293.2 73L289.3 77.9L285.2 82.8L281 87.8L276.6 92.9L271.8 98.4L266.7 104L261.4 109.8L255.9 115.7L250.4 121.6L244.8 127.3L239.2 133L233.7 138.4L228.3 143.5L223 148.5L217.7 153.4L212.4 158.2L207.1 162.9L201.8 167.5L196.5 171.9L191.2 176L186 179.9L180.8 183.6L175.7 187L170.5 190.2L165.2 193.2L159.9 196L154.6 198.7L149.4 201.1L144.2 203.1L139.3 204.9L134.5 206.3L129.9 207.3L125.6 207.9L121.5 208.2L117.4 207.8L113.4 206.9L109.6 205.8L106 204.4L102.8 202.7L99.9 200.9L97.5 198.8L95.5 196.7L94.1 194.7L93 192.6L91.9 190.2L90.9 187.4L90 184.2L89.3 180.8L88.8 177L88.5 173.2L88.4 169.2L88.5 165.1L88.9 161.2L89.5 157.3L90.4 153.1L91.6 148.7L93.1 144.2L94.8 139.5L96.8 134.8L99 130L101.4 125.3L103.9 120.6L106.6 115.9L109.4 111.3L112.5 106.6L115.8 101.7L119.3 96.9L122.9 92.2L126.6 87.5L130.5 83L134.3 78.8L138.2 74.8L141.9 71.1L145.8 67.6L150 64.2L154.3 61L158.7 57.9L163.2 55.1L167.6 52.5L171.8 50.2L175.9 48.2L179.7 46.5L183 45.2L186 44.1L188.9 43.4L191.8 43.2L194.5 43.4L197.2 43.8L199.8 44.5L202.2 45.3L204.5 46.3L206.7 47.4L208.6 48.5L210.1 49.7L211.7 51.5L213.1 53.7L214.5 56.2L215.7 59L216.8 61.7L217.8 64.3L218.6 66.7L219.5 68.7L220.1 70.2Z M516.7 149.8L516.7 148.8L516.9 147.3L517.1 145.6L517.3 143.5L517.3 141.3L517.3 139L517 136.6L516.4 134.2L515.1 131.8L513 129.8L510.6 128.6L508.2 128.1L505.7 127.9L503.1 127.9L500.4 127.7L497.5 127.8L494.5 128L491.5 128.5L488.3 129.3L485.2 130.4L482.1 131.9L479 133.9L475.9 136.2L472.8 138.7L469.8 141.4L466.8 144.2L463.9 147.1L461.1 149.9L458.6 152.8L456.3 155.5L454.2 158.3L452.2 161.1L450.2 164L448.4 167L446.6 170.1L445.1 173.3L443.8 176.7L442.9 180.2L442.5 184L443 187.9L444.2 191.4L445.9 194.6L448 197.5L450.4 200.2L453.3 202.7L456.5 204.8L460.1 206.3L463.9 207.2L467.9 207.3L471.8 206.7L475.7 206.2L479.7 205.1L483.9 203.7L488.3 201.9L492.7 199.9L497.3 197.6L501.8 195.2L506.3 192.6L510.6 189.9L514.8 187.1L518.8 183.9L522.8 180.4L526.6 176.5L530.4 172.4L534.2 168.3L537.8 164.2L541.3 160.3L544.6 156.7L547.8 153.5L550.8 150.8L553.7 148.5L556.8 146.4L560.1 144.5L563.3 142.8L566.5 141.5L569.5 140.5L572.2 139.7L574.3 138.4L576.3 136.9L578.6 132.6L575.4 126.5L572.4 125.4L569.8 125.1L566.9 124.9L563.7 125.2L560.3 125.8L556.8 126.5L553.2 127.4L549.5 128.6L546 130.3L542.9 132.4L540.1 135L537.3 138L534.4 141.2L531.6 144.6L528.9 148.2L526.4 152L524.1 155.8L522.2 159.8L520.8 164L519.9 168.2L519.5 172.6L519.5 177L519.8 181.5L520.4 186L521.4 190.4L522.8 194.6L524.8 198.6L527.8 202.1L531.9 204.6L536.4 205.5L540.5 205.5L544.4 205.1L548.4 204.7L552.4 204L556.5 202.9L560.6 201.5L564.6 199.8L568.3 197.8L571.9 195.4L575.2 192.5L578.6 189L581.9 185L585.2 180.8L588.3 176.3L591.3 171.8L594.1 167.4L596.6 163.1L598.6 159.1L600.2 155.2L600.8 150.9L600.1 146.6L598.6 143L596.8 139.8L595 136.9L593.3 134.6L592.1 133L591.7 132.4L591.8 134.3L590.1 136.8L589.3 137.2L590.2 137.7L592.3 138.3L595.4 138.7L599.1 139.2L603.3 139.8L607.9 140.3L612.7 140.5L617.7 140.3L622.7 139.9L627.6 139.1L632.7 138.1L638.1 136.9L643.7 135.6L649.5 134L655.4 132.2L661.5 130.3L667.6 128.1L673.9 125.8L680.2 123.2L686.5 120.4L693.1 117.3L699.8 114L706.6 110.5L713.5 106.7L720.4 102.8L727.4 98.8L734.3 94.6L741.1 90.3L747.8 85.9L754.8 81.1L762.1 75.7L769.7 69.9L777.3 63.9L784.7 57.9L791.8 52.1L798.4 46.7L804.2 41.8L809.1 37.6L813 34.6L812.1 33.4L808.2 36.5L803 40.3L797 44.9L790.2 50L782.9 55.6L775.2 61.3L767.5 67L759.7 72.5L752.3 77.6L745.3 82.1L738.5 86.2L731.6 90.2L724.7 94.1L717.7 97.9L710.7 101.5L703.8 105L697 108.2L690.3 111.3L683.7 114.1L677.4 116.8L671.3 119.2L665.2 121.5L659.2 123.5L653.3 125.4L647.5 127L641.9 128.4L636.5 129.7L631.3 130.7L626.4 131.5L621.8 132.1L617.6 132.3L613.5 131.6L609.5 130.6L605.6 129.4L601.9 128L598.3 126.7L594.9 125.5L591.4 125.2L587.8 125.7L583.7 127.2L580.5 131.8L580.9 136.5L582.5 139.4L584.2 141.7L586.1 143.8L587.9 145.8L589.3 147.9L590.2 149.7L590.6 151.2L590.6 152.8L589.8 155.5L588.4 159.1L586.5 163.1L584.2 167.4L581.5 171.7L578.6 175.9L575.5 179.9L572.4 183.4L569.4 186.3L566.7 188.6L563.9 190.3L560.9 191.9L557.6 193.2L554.1 194.1L550.8 194.8L547.5 195.1L544.6 194.9L542.3 194L540.8 192.7L540.7 191.4L541.1 190.5L540.8 189.4L540.1 187.7L539.3 185.3L538.6 182.5L538.1 179.4L537.8 176.3L537.7 173.2L537.8 170.3L538.1 168L538.6 165.8L539.5 163.1L540.8 160.1L542.4 157L544.4 153.9L546.5 150.9L548.7 148.1L550.9 145.6L553 143.4L554.5 141.7L555.8 140.3L557.6 139L560 138L562.5 137.3L565.1 137L567.4 136.9L569.2 136.7L570.3 136.8L569.6 136.5L567.1 131.4L568.4 128.5L568 128.8L566.5 129.7L564.5 131.5L562 133.5L559.1 135.6L555.9 137.7L552.6 140L549.2 142.5L545.9 145.2L542.6 148.2L539.3 151.7L535.9 155.5L532.4 159.4L528.8 163.5L525.1 167.5L521.4 171.3L517.7 174.9L514 178.1L510.3 180.9L506.5 183.5L502.4 186L498.1 188.4L493.8 190.6L489.5 192.6L485.2 194.3L481.2 195.6L477.4 196.6L474.2 197.1L471.6 197.3L469.6 196.3L468 195.1L466.6 193.7L465.4 192.3L464.3 190.8L463.3 189.3L462.5 187.7L461.9 186.2L461.6 184.9L461.5 184.1L461.4 183.6L461.4 182.6L461.4 181.1L461.8 179.1L462.3 176.9L463.2 174.5L464.3 171.9L465.6 169.4L467 166.9L468.5 164.5L470.2 162.1L472.1 159.5L474.4 156.9L476.8 154.2L479.4 151.6L482 149.1L484.6 146.9L487 144.8L489.3 143.1L491.3 141.6L493 140.4L494.9 139.3L496.9 138.4L499 137.8L501 137.3L502.9 137L504.7 137.3L506.2 137.7L507.4 138.2L508.2 138.2L508.6 138.1L509.2 138.4L510.2 139.3L511.1 140.7L512 142.4L512.8 144.2L513.5 146.1L514.1 147.7L514.8 149.2L515.3 150.2Z M740.8 117.4L733.2 121L724.1 126.2L713.6 132.6L701.8 139.8L689 147.6L675.3 155.6L661 163.6L646.1 171.4L631.1 179L615.9 185.7L599.9 191.9L582.7 197.8L564.6 203.5L545.8 209.1L526.4 214.4L506.7 219.4L486.9 224.1L467.2 228.6L447.8 232.7L428.9 236.5L410.2 240L391.2 243.2L372.1 246.1L352.9 248.7L333.9 251L315.1 253L296.8 254.8L279 256.4L262 257.8L245.9 259L230.3 260.1L215.1 260.8L200.2 261.3L185.8 261.6L172 261.6L158.9 261.4L146.7 261L135.5 260.5L125.3 259.7L116.4 258.9L108.7 257.7L101.9 256.1L96.1 254.2L91.3 252.1L87.6 249.9L84.8 248.3L83.2 247L82.7 246.5L82.9 247.8L82 249.6L82.3 249.5L84.7 248.8L88.3 247.7L93.2 246.4L99 245.3L105.8 244.4L113.3 243.7L121.6 243.3L130.4 242.9L139.6 242.7L149.7 242.9L161.1 243.3L173.5 243.8L186.6 244.5L200.3 245.3L214.3 245.9L228.4 246.3L242.4 246.6L256 246.5L269 246.2L282.1 245.4L295.9 244.3L310.1 242.9L324.3 241.3L338.2 239.6L351.4 237.9L363.6 236.2L374.5 234.7L383.7 233.5L391 232.7L390.8 231.3L383.6 232.1L374.3 233.1L363.4 234.2L351.1 235.5L337.8 236.9L324 238.2L309.8 239.5L295.6 240.6L281.9 241.4L268.9 241.8L256 241.9L242.5 241.6L228.6 241L214.6 240.2L200.6 239.5L186.9 238.8L173.8 238.1L161.3 237.6L149.9 237.3L139.6 237.3L130.2 237.4L121.4 237.5L113 237.8L105.3 238L98.4 238.2L92.2 238.4L86.7 238.6L82.2 239.2L78.5 240.4L75.2 242.4L73.1 246.8L74 251.1L76.3 254.1L79.3 256.6L83.2 258.8L88.1 260.4L93.8 261.9L100.3 263.2L107.6 264.3L115.8 265.1L124.9 265.8L135.1 266.3L146.5 266.7L158.8 267L171.9 267.1L185.8 267.1L200.3 266.9L215.3 266.5L230.7 265.9L246.3 265L262.5 263.8L279.5 262.5L297.3 260.9L315.7 259.2L334.6 257.3L353.7 255.1L373 252.6L392.3 249.9L411.4 246.8L430.3 243.5L449.2 239.8L468.7 235.7L488.5 231.4L508.5 226.8L528.3 221.9L547.9 216.8L567 211.5L585.4 205.9L602.9 200.2L619.3 194.3L635.1 187.8L650.7 180.3L665.6 171.9L679.8 163L693.2 154.2L705.6 145.5L716.8 137.4L726.6 130.1L734.9 123.7L741.5 118.6Z","chispa":"M348.8 50.5L349 70.7L367.5 78.8L347.3 79L339.2 97.5L339 77.3L320.5 69.2L340.7 69Z","lines":["M220.8 70L219.1 64L216.6 55.5L212.5 47.8L206.3 43.1L198.2 39.9L188.7 38.9L177.8 41.2L164.7 47.1L150.7 55.7L137.4 66L125.2 78.3L113.4 92.5L103.1 107.2L94.6 121.6L87.4 136.4L82.3 150.9L79.9 164.5L80 177.9L82.6 190.3L88 200L96.8 206.7L108.4 211L121.6 212.3L135.5 210.1L150.9 204.5L167 196.4L182.8 186.5L198.7 174.6L214.7 160.8L230.6 146L247.2 129.7L263.9 112.1L279.1 95.2L291.9 80L303.1 65.8L312.1 53.1L318.4 42.9L322 35.1L323.1 29.5L321.8 26L317.8 24.3L311.3 24.7L303.7 28L296.1 35.4L287.7 46.5L278.8 60.1L269.7 75.2L259.7 93L249.8 112.1L241.2 130L234 146.6L227.9 162.4L223.9 176.1L222.8 187.1L224.3 196L227.9 202L233.5 204.2L241.8 202.3L251.7 197.2L261.6 190L271.7 179.7L282.1 166.9L291.2 155.1L297.8 146.3L302.7 138.4L305.7 133.8L306.5 135.4L303.7 144.9L299.6 158.1L296.8 170L295.8 180.1L295.6 189.6L297.2 196.6L301.4 199.4L307.9 198.8L315.8 195.4L324.1 189.8L333.4 180.4L343.3 169.4L352.4 160L359.8 153.3L366.4 147.8L374.2 143.3L384.9 139.5L398.4 136.2L411.6 134.3L421.4 134.2L429.4 135.6L434.6 138.8L435 144L428.5 151.9L417.1 161.9L404 172.5L390.8 183.3L375.5 195.1L361.3 206.1L351.3 214.4L345 220.4L341.8 224.4L341.8 226L345.6 224.5L352.8 220.5L362.3 215.6L373.9 210.8L388.8 205.2L403.9 199.6L416.5 194.2L427.5 188.7L436.8 183.6L443.2 180L443.2 180","M516 150L515.3 145.8L514.2 139.9L511.8 134.9L507.2 132.9L500.7 132.5L493.2 133.9L485.7 137.5L477.4 143.9L469.1 152L462.4 160L457.3 168L453.4 176.2L452 183.8L453.9 190.4L458.8 196.8L465.9 201.1L474.9 201.7L486.7 198.1L500 191.8L512.6 184L524 173.9L535.1 161.8L545.2 150.9L554.7 143.2L564.2 137.5L571.2 133.6L572.5 131.5L567.1 130.9L558.4 132.3L550.2 136L543 143L535.7 152.6L530.4 162.8L528.6 172.9L529.5 184.2L532.8 194L538.6 199.1L548 199.9L559.1 197.3L569.3 192L578.7 182.4L587.7 169.6L594.2 157.3L595.2 148.2L590.5 140.4L586.3 134.5L588.5 131.4L596.8 132.7L608.7 135.5L622.2 136L637.3 133.3L654.4 128.8L672.6 122.5L691.7 114.3L712.1 104.1L732.9 92.4L753.5 79.3L776.3 62.6L797.7 45.8L812.6 34L812.6 34","M741.1 118L715.2 135L677.6 159.3L633.1 183.4L584.1 201.9L527.4 218.1L467.9 232.1L410.8 243.4L353.3 251.9L297.1 257.9L246.1 262L200.2 264.1L158.8 264.2L125.1 262.7L101.1 259.7L85.4 254.4L78.3 248.8L80.4 245L92.7 242.4L113.2 240.8L139.6 240L173.6 241L214.5 243.1L256 244.2L295.8 242.4L338 238.2L374.4 233.9L390.9 232"]};
@@ -1321,8 +1031,7 @@ document.querySelectorAll("[data-firma]").forEach((el, n) => {
 });
 
 renderStatic();
-startFeed();
-updateShield();
+updateProgreso();
 </script>
 </body>
 </html>
