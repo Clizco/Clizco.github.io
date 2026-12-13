@@ -1,5 +1,13 @@
 // Cabecera, menú y pie comunes a la portada, los casos y el blog.
+import fs from "node:fs";
+import { createHash } from "node:crypto";
 import { perfil } from "./contenido.mjs";
+
+// Añade ?v=<huella> para que el navegador descargue el archivo en cuanto cambia, sin esperar a la caché.
+// Los saltos de línea se igualan para que la huella no dependa de Windows o Linux.
+const version = (ruta) => `${ruta}?v=${createHash("sha1").update(fs.readFileSync(new URL(`../${ruta}`, import.meta.url), "utf8").replace(/\r\n/g, "\n")).digest("hex").slice(0, 8)}`;
+const CSS = version("css/sitio.css");
+export const FIRMA = version("img/firma.svg");
 
 export const SITIO = "https://clizco.github.io/";
 export const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -26,7 +34,7 @@ ${alternas.map((a) => `  <link rel="alternate" hreflang="${a.lang}" href="${a.ur
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
-${extra}  <link rel="stylesheet" href="${raiz}css/sitio.css">
+${extra}  <link rel="stylesheet" href="${raiz}${CSS}">
 </head>
 <body>
 `;
@@ -53,7 +61,7 @@ export const menu = ({ lang, raiz, enPortada = false, enBlog = false, otro }) =>
 
 // firma: los casos ya terminan con la firma, así que su pie no la repite
 export const pie = (raiz, final = "", firma = true) => `<footer class="pie"><div class="marco">
-${firma ? `  <img src="${raiz}img/firma.svg" alt="Clizco" width="754" height="261">\n` : ""}  <ul><li><a href="${perfil.github}">GitHub</a></li><li><a href="${perfil.linkedin}">LinkedIn</a></li><li><a href="mailto:${perfil.email}">${perfil.email}</a></li></ul>
+${firma ? `  <img src="${raiz}${FIRMA}" alt="Clizco" width="754" height="261">\n` : ""}  <ul><li><a href="${perfil.github}">GitHub</a></li><li><a href="${perfil.linkedin}">LinkedIn</a></li><li><a href="mailto:${perfil.email}">${perfil.email}</a></li></ul>
   <span>© ${new Date().getFullYear()} ${perfil.nombre}</span>
 </div></footer>
 ${final}</body>

@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { perfil, portada } from "./contenido.mjs";
 import { casos } from "./casos.mjs";
-import { SITIO, esc, cabeza, menu, pie } from "./plantilla.mjs";
+import { SITIO, FIRMA, esc, cabeza, menu, pie } from "./plantilla.mjs";
 import articulos from "../_blog/articles.mjs";
 
 const base = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -53,7 +53,7 @@ for (const l of IDIOMAS) {
     <p class="entrada">${esc(t.entrada)}</p>
     <div class="acciones"><a class="boton" href="${correo(t.asunto)}">${t.escribeme}</a><a class="boton claro" href="${raiz}${t.cvUrl}" download>${t.cv}</a></div>
   </div>
-  <div class="retrato">${img(raiz, "img/clizco-operador.webp", t.foto, { pronto: true, clase: "foto" })}<img class="firma" src="${raiz}img/firma.svg" alt="" width="754" height="261"></div>
+  <div class="retrato">${img(raiz, "img/clizco-operador.webp", t.foto, { pronto: true, clase: "foto" })}<img class="firma" src="${raiz}${FIRMA}" alt="" width="754" height="261"></div>
 </div></div>
 <div class="marco">${dl(t.datos, "datos")}</div>
 
@@ -146,7 +146,7 @@ casos.forEach((c, i) => {
 </header>
 ${c.registro ? `<figure class="cuerpo">${registro(c)}<figcaption>${esc(x.pieReg)}</figcaption></figure>` : `<div class="vista">${img(raiz, c.img, x.alt, { pronto: true })}</div>`}
 ${bloque(t.problema, ps(x.problema))}<section class="texto"><h2 class="ancho">${t.esquema}</h2><div class="ancho esquema" style="--n:${x.esquema.length}">${x.esquema.map(([a, b]) => `<div><h3>${esc(a)}</h3><ul>${b.map((y) => `<li>${esc(y)}</li>`).join("")}</ul></div>`).join("")}</div></section>
-${bloque(t.decisiones, x.decisiones.map(([a, b, e]) => `<div class="decision"><h3>${esc(a)}</h3>${ps(b)}${extra(e)}</div>`).join(""))}${c.galeriaAlta ? `<div class="galeria alta">${c.galeriaAlta.map((g) => img(raiz, g, `${x.n}, app`)).join("")}</div>\n` : ""}${c.galeria ? `<div class="galeria">${c.galeria.map((g) => img(raiz, g, x.n)).join("")}</div>\n` : ""}${bloque(t.resultado, `<ul class="hechos">${x.resultado.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`)}${bloque(t.tec, `<p>${esc(x.tec)}</p>`)}${bloque(t.enlaces, `<div class="acciones">${c.links.map(([n, h]) => `<a class="sigue" href="${h}">${n[l] ?? n}</a>`).join("")}</div>`)}<div class="cierre"><img class="firma" src="${raiz}img/firma.svg" alt="Clizco" width="754" height="261"><div><span class="suave">${t.sigue}</span><br><a href="${raiz}${urlCaso(sig, l)}">${esc(sig[l].n)}</a></div></div>
+${bloque(t.decisiones, x.decisiones.map(([a, b, e]) => `<div class="decision"><h3>${esc(a)}</h3>${ps(b)}${extra(e)}</div>`).join(""))}${c.galeriaAlta ? `<div class="galeria alta">${c.galeriaAlta.map((g) => img(raiz, g, `${x.n}, app`)).join("")}</div>\n` : ""}${c.galeria ? `<div class="galeria">${c.galeria.map((g) => img(raiz, g, x.n)).join("")}</div>\n` : ""}${bloque(t.resultado, `<ul class="hechos">${x.resultado.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`)}${bloque(t.tec, `<p>${esc(x.tec)}</p>`)}${bloque(t.enlaces, `<div class="acciones">${c.links.map(([n, h]) => `<a class="sigue" href="${h}">${n[l] ?? n}</a>`).join("")}</div>`)}<div class="cierre"><img class="firma" src="${raiz}${FIRMA}" alt="Clizco" width="754" height="261"><div><span class="suave">${t.sigue}</span><br><a href="${raiz}${urlCaso(sig, l)}">${esc(sig[l].n)}</a></div></div>
 </main>
 ` + pie(raiz, "", false));
   }
