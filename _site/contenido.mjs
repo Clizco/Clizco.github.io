@@ -37,7 +37,7 @@ export const portada = {
 
     expT: "Experiencia",
     puestos: [
-      { f: "09/2026 – Actualidad", t: "Desarrollador Full Stack (beca PROFER)", e: "Universidad Europea del Atlántico, Santander", i: ["Migré 18 web services de Moodle a su API actual sin cambiar su comportamiento, compatibles con Moodle 4.5 y 5.2.", "Creé un plugin en PHP que da prórrogas en foros por usuario o grupo, con permisos, administración y pruebas PHPUnit."] },
+      { f: "09/2026 – Actualidad", t: "Desarrollador Full Stack (beca PROFER)", e: "Universidad Europea del Atlántico, Santander", i: ["Migré 18 web services de Moodle a su API actual sin cambiar su comportamiento, compatibles con Moodle 4.5 y 5.2.", { x: "Desarrollé la mayor parte de Activity Overrides, un plugin abierto de Moodle publicado por Didactika: fechas propias por usuario o grupo en foros y talleres, 4 web services y pruebas PHPUnit.", url: "https://github.com/didactika/moodle-local_modoverrides", a: "Ver el código" }] },
       { f: "11/2025 – 09/2026", t: "Full Stack Engineer", e: "Rootstack, Panamá", i: ["Desarrollé APIs REST y microservicios con Java y Spring Boot (JPA/Hibernate, PostgreSQL), y componentes en Angular.", "Llevé APIs de la versión 1 a la 2 hasta producción, con pruebas en JUnit y Mockito, Docker y CI/CD con GitLab CI y Jenkins."] },
       { f: "01/2025 – 11/2025", t: "Ingeniero de software freelance", e: "Clientes directos", i: ["Construí plataformas con React, TypeScript y Node.js, desde los requisitos hasta el despliegue y el mantenimiento.", "Integré la API de OpenAI en producción."] },
       { f: "05/2024 – 08/2024", t: "Prácticas de desarrollo Full Stack", e: "Whatdoyouneed7, Panamá", i: ["Componentes reutilizables con React y TypeScript, e integración de Firebase."] },
@@ -84,7 +84,7 @@ export const portada = {
 
     expT: "Experience",
     puestos: [
-      { f: "09/2026 – Present", t: "Full Stack Developer (PROFER scholarship)", e: "Universidad Europea del Atlántico, Santander", i: ["Migrated 18 Moodle web services to its current API without changing their behavior, compatible with Moodle 4.5 and 5.2.", "Built a PHP plugin that grants forum extensions by user or group, with permissions, admin pages and PHPUnit tests."] },
+      { f: "09/2026 – Present", t: "Full Stack Developer (PROFER scholarship)", e: "Universidad Europea del Atlántico, Santander", i: ["Migrated 18 Moodle web services to its current API without changing their behavior, compatible with Moodle 4.5 and 5.2.", { x: "Wrote most of Activity Overrides, an open source Moodle plugin published by Didactika: custom dates by user or group in forums and workshops, 4 web services and PHPUnit tests.", url: "https://github.com/didactika/moodle-local_modoverrides", a: "See the code" }] },
       { f: "11/2025 – 09/2026", t: "Full Stack Engineer", e: "Rootstack, Panama", i: ["Built REST APIs and microservices with Java and Spring Boot (JPA/Hibernate, PostgreSQL), plus Angular components.", "Took APIs from version 1 to 2 through to production, with JUnit and Mockito tests, Docker, and CI/CD on GitLab CI and Jenkins."] },
       { f: "01/2025 – 11/2025", t: "Freelance Software Engineer", e: "Direct clients", i: ["Built platforms with React, TypeScript and Node.js, from requirements to deployment and maintenance.", "Integrated the OpenAI API in production."] },
       { f: "05/2024 – 08/2024", t: "Full Stack Developer Intern", e: "Whatdoyouneed7, Panama", i: ["Reusable React and TypeScript components, and Firebase integration."] },

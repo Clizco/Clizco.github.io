@@ -85,7 +85,7 @@ ${casos.map((c) => { const x = c[l]; return `    <article class="caso">
 
 <section class="bloque marco" id="experiencia">
   <div class="titular"><h2>${t.expT}</h2></div>
-${t.puestos.map((p) => `  <article class="puesto"><time>${p.f}</time><div><h3>${esc(p.t)}</h3><p class="empresa">${esc(p.e)}</p><ul>${p.i.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></article>`).join("\n")}
+${t.puestos.map((p) => `  <article class="puesto"><time>${p.f}</time><div><h3>${esc(p.t)}</h3><p class="empresa">${esc(p.e)}</p><ul>${p.i.map((x) => (x.url ? `<li>${esc(x.x)} <a href="${x.url}" aria-label="${esc(x.a)}: Activity Overrides">${esc(x.a)}</a></li>` : `<li>${esc(x)}</li>`)).join("")}</ul></div></article>`).join("\n")}
   <div class="ficha-tec">
     <div><h3>${t.tecT}</h3>${dl(t.tec)}</div>
     <div><h3>${t.formT}</h3>${dl(t.form)}</div>
