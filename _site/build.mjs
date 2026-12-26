@@ -152,6 +152,13 @@ ${bloque(t.decisiones, x.decisiones.map(([a, b, e]) => `<div class="decision"><h
   }
 });
 
+/* ---------- Direcciones antiguas: llevan a la nueva y no salen en el mapa ---------- */
+for (const c of casos.filter((k) => k.antes)) for (const l of IDIOMAS) {
+  const nueva = SITIO + urlCaso(c, l);
+  fs.mkdirSync(path.join(base, c.antes[l]), { recursive: true });
+  fs.writeFileSync(path.join(base, c.antes[l], "index.html"), `<!doctype html>\n<html lang="${l}"><head><meta charset="utf-8"><title>${esc(c[l].n)}</title><link rel="canonical" href="${nueva}"><meta http-equiv="refresh" content="0; url=${nueva}"></head><body><a href="${nueva}">${esc(c[l].n)}</a></body></html>\n`);
+}
+
 /* ---------- Mapa del sitio ---------- */
 const blog = ["blog/", ...articulos.flat().map((a) => `blog/${a.slug}/`)];
 fs.writeFileSync(path.join(base, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>

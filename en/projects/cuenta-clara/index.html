@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuenta Clara | Abraham Gonzalez</title>
+  <meta name="description" content="It tells you what to charge for a job, what you've spent so far and what you'll be left with. Receipts go in with a photo.">
+  <link rel="canonical" href="https://clizco.github.io/en/projects/cuenta-clara/">
+  <link rel="alternate" hreflang="es" href="https://clizco.github.io/proyectos/cuenta-clara/">
+  <link rel="alternate" hreflang="en" href="https://clizco.github.io/en/projects/cuenta-clara/">
+  <meta property="og:title" content="Cuenta Clara | Abraham Gonzalez">
+  <meta property="og:description" content="It tells you what to charge for a job, what you've spent so far and what you'll be left with. Receipts go in with a photo.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://clizco.github.io/en/projects/cuenta-clara/">
+  <meta property="og:image" content="https://clizco.github.io/img/vista-previa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f6f8">
+  <link rel="icon" href="../../../img/icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../../../css/sitio.css?v=cc617149">
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="cabecera"><div class="marco">
+  <a class="marca" href="../../../en/">Abraham Gonzalez</a>
+  <nav aria-label="Main"><a href="../../../en/#proyectos">Projects</a><a href="../../../en/#experiencia">Experience</a><a href="../../../blog/">Blog</a><a href="../../../en/#contacto">Contact</a></nav>
+  <a class="idioma" href="../../../proyectos/cuenta-clara/" hreflang="es" lang="es">Español</a>
+</div></header>
+<main id="contenido" class="marco">
+<header class="caso-cab">
+  <a class="volver" href="../../../en/#proyectos">← All projects</a>
+  <h1>Cuenta Clara: knowing what each job leaves you</h1>
+  <p class="entrada">Many self-employed people set prices by eye and only find out at the end whether they made money. Cuenta Clara compares the plan with the actual spending while the job is still running.</p>
+  <dl class="datos"><div><dt>My role</dt><dd>End-to-end design and development</dd></div><div><dt>Status</dt><dd>My own product, in development. It started as Piyo</dd></div><div><dt>Scope</dt><dd>119 endpoints in 12 modules</dd></div><div><dt>AI</dt><dd>Photo and PDF reading with the OpenAI API</dd></div></dl>
+</header>
+<div class="vista"><img src="../../../img/cuenta-clara-1-proyecto.webp" alt="A project page with the expected profit and the spending against the plan in each group" width="1600" height="956" fetchpriority="high"></div>
+<section class="texto"><h2>The problem</h2><div class="cuerpo"><p>A quote is written once, while expenses arrive over weeks as loose receipts. By the time they're added up, it's too late to correct the price.</p><p>It started as Piyo, a tool for charging clients the expenses you pay on their behalf. The receipt reader worked, but the use was very narrow, so I extended it to the whole picture: what comes in, what it costs and what's left.</p></div></section>
+<section class="texto"><h2 class="ancho">How it's built</h2><div class="ancho esquema" style="--n:5"><div><h3>Quote</h3><ul><li>Materials, own work and subcontractors</li><li>Allowance for the unexpected</li><li>Lowest price without a loss</li></ul></div><div><h3>Receipt</h3><ul><li>Photo, PDF or iPhone HEIC</li><li>XML e-invoice, no AI needed</li></ul></div><div><h3>Checking</h3><ul><li>Subtotal + tax = total</li><li>Vendor looked up by tax ID</li></ul></div><div><h3>Person</h3><ul><li>Compares with the receipt alongside</li><li>Corrects and approves</li></ul></div><div><h3>Result</h3><ul><li>Planned against spent</li><li>What's left per project and per month</li></ul></div></div></section>
+<section class="texto"><h2>Decisions</h2><div class="cuerpo"><div class="decision"><h3>Your own work has a cost too</h3><p>If you leave out your own hours, any project looks profitable. The quote treats them as one more expense and shows separately what ends up with you: your work plus the profit.</p><p>Moving the price shows the profit right away, along with the figure below which you lose money.</p><figure><img src="../../../img/cuenta-clara-2-calculadora.webp" alt="Quote with the price, the costs and what's left. Fictitious data." width="1440" height="900" loading="lazy"><figcaption>Quote with the price, the costs and what's left. Fictitious data.</figcaption></figure></div><div class="decision"><h3>Spending less isn't a saving yet</h3><p>If a group is below plan, there may still be things to buy. The forecast doesn't count it as saved until the project is marked as finished. If a group goes over, the excess comes out of the allowance first.</p></div><div class="decision"><h3>Code checks the sums</h3><p>An AI model can misread a digit, and some invoices are simply printed wrong. Every reading goes through fixed rules: subtotal plus tax has to equal the total, within two cents.</p><p>If it doesn't add up, the system asks the AI to re-read only the amounts. If it still doesn't, it shows a warning with the expected total.</p><figure><img src="../../../img/cuenta-clara-4-aviso-total.webp" alt="Warning when the total entered doesn't match the sum. Fictitious data." width="1440" height="900" loading="lazy"><figcaption>Warning when the total entered doesn't match the sum. Fictitious data.</figcaption></figure></div><div class="decision"><h3>Each company sees only its own data</h3><p>Every query is limited to the active organization, and the server rejects any record that belongs to another one. People who only upload receipts can't see what the business earns.</p></div></div></section>
+<div class="galeria"><img src="../../../img/cuenta-clara-3-mes.webp" alt="Cuenta Clara" width="1440" height="860" loading="lazy"><img src="../../../img/cuenta-clara-5-cobro.webp" alt="Cuenta Clara" width="1440" height="900" loading="lazy"></div>
+<section class="texto"><h2>Outcome</h2><div class="cuerpo"><ul class="hechos"><li>With 7 real invoices, as PDF and as simulated photos, it read the tax ID, number, date and amounts correctly in all 14 readings.</li><li>Over 550 automated tests across the server and the web panel, run on every change.</li><li>Next step: letting the client accept the quote from a link.</li></ul></div></section>
+<section class="texto"><h2>Technologies</h2><div class="cuerpo"><p>Node.js, Express, MySQL, React, TypeScript, OpenAI API</p></div></section>
+<section class="texto"><h2>Links</h2><div class="cuerpo"><div class="acciones"><a class="sigue" href="https://github.com/Clizco/piyo-case-study">Technical write-up of the invoice reader on GitHub</a></div></div></section>
+<div class="cierre"><img class="firma" src="../../../img/firma.svg?v=84bf3f75" alt="Clizco" width="754" height="261"><div><span class="suave">Next case</span><br><a href="../../../en/projects/audit-trail/">Audit trail</a></div></div>
+</main>
+<footer class="pie"><div class="marco">
+  <ul><li><a href="https://github.com/Clizco">GitHub</a></li><li><a href="https://www.linkedin.com/in/abraham-gonzalez-dev">LinkedIn</a></li><li><a href="mailto:gonzalezad06@gmail.com">gonzalezad06@gmail.com</a></li></ul>
+  <span>© 2026 Abraham Gonzalez</span>
+</div></footer>
+</body>
+</html>

@@ -31,7 +31,7 @@ export const portada = {
     criterio: [
       ["El dinero se confirma en el servidor", "Que la pantalla diga «pago correcto» no basta. En GetPack, un pedido solo queda pagado cuando el proveedor de pago avisa al servidor y se verifica la firma del aviso.", "getpack"],
       ["Todo cambio deja rastro", "Cuando alguien pregunta quién cambió un dato, tiene que haber respuesta. En Koli cada alta, edición y borrado guarda el usuario, la IP y qué cambió.", "koli"],
-      ["La IA propone y el código comprueba", "Un modelo puede leer mal una cifra. En Piyo, los totales de cada factura se validan con reglas fijas, y una persona revisa antes de guardar.", "piyo"],
+      ["La IA propone y el código comprueba", "Un modelo puede leer mal una cifra. En Cuenta Clara, los totales de cada factura se validan con reglas fijas, y una persona revisa antes de guardar.", "cuenta-clara"],
       ["Lo repetido se convierte en herramienta", "El registro de cambios de Koli servía para cualquier sistema, así que lo publiqué como librería abierta: primero para Node.js y después para Java.", "auditoria"],
     ],
 
@@ -78,7 +78,7 @@ export const portada = {
     criterio: [
       ["Money is confirmed on the server", "A screen saying “payment successful” isn't enough. In GetPack, an order is only paid once the payment provider notifies the server and the notice's signature is verified.", "getpack"],
       ["Every change leaves a trace", "When someone asks who changed a record, there has to be an answer. In Koli, every create, edit and delete stores the user, the IP and what changed.", "koli"],
-      ["AI proposes, code checks", "A model can misread a digit. In Piyo, each invoice's totals are validated with fixed rules, and a person reviews them before saving.", "piyo"],
+      ["AI proposes, code checks", "A model can misread a digit. In Cuenta Clara, each invoice's totals are validated with fixed rules, and a person reviews them before saving.", "cuenta-clara"],
       ["What repeats becomes a tool", "Koli's change log would work in any system, so I published it as an open library: first for Node.js, then for Java.", "auditoria"],
     ],
 

@@ -5,7 +5,7 @@ Fuente de [clizco.github.io](https://clizco.github.io/). GitHub Pages ignora est
 | Archivo | Qué es |
 |---|---|
 | `contenido.mjs` | Textos de la portada (español e inglés), experiencia, tecnologías y datos de contacto. |
-| `casos.mjs` | Los casos a fondo: GetPack, Koli, Piyo y las librerías de auditoría. |
+| `casos.mjs` | Los casos a fondo: GetPack, Koli, Cuenta Clara y las librerías de auditoría. |
 | `plantilla.mjs` | Cabecera, menú y pie, comunes a todo el sitio, blog incluido. |
 | `build.mjs` | Genera `/index.html`, `/en/`, `/proyectos/*/`, `/en/projects/*/` y `sitemap.xml`. |
 
